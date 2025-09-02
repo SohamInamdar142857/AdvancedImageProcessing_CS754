@@ -1,0 +1,47 @@
+ \title{CS 754: Assignment 5: Question 3}
+\documentclass[11pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{ulem}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+
+\usepackage[margin=0.5in]{geometry}
+\begin{document}
+\maketitle
+
+\newcommand{\X}{\boldsymbol{X}}
+\newcommand{\y}{\boldsymbol{y}}
+\newcommand{\w}{\boldsymbol{w}}
+\newcommand{\nub}{\boldsymbol{\nu}}
+\newcommand{\betab}{\boldsymbol{\beta}}
+\newcommand{\n}[1]{\|#1\|_1}
+\newcommand{\nn}[1]{\|#1\|_2}
+\newcommand{\lam}{\lambda_{N}}
+
+
+\section*{Problem Statement}
+We have studied the non-negative matrix factorization (NMF) technique in our course and examined applications in face recognition. I also described the application to hyperspectral unmixing. Your job is to find a research paper which explores an application of NMF in any task apart from these. You may look up the wikipedia article on this topic. Other interesting applications include stain normalization in pathology. Your job is to answer the following: (1) Mention the title, author list, venue and year of publication of the paper and include a link to it. (2) Which task does the paper apply NMF to? (3) How exactly does the paper solve the problem using NMF? What is the significance of the dictionary and the dictionary coefficients in solving the problem at hand? \textsf{[15 points]}
+
+
+\section*{Solution}
+The paper we are considering is:
+"Learning from Incomplete Ratings Using Non-negative Matrix Factorization" by authors: Sheng Zhang, Weihong Wang, James Ford, and Fillia Makedon. This paper was published in the 2006 SIAM International Conference on Data Mining. The paper can be obtained from the following link:
+\url{https://epubs.siam.org/doi/epdf/10.1137/1.9781611972764.58} \\
+This paper uses NMF to learn from incomplete ratings to for collaborative filtering (CF) algorithms. Recommender systems are used to recommend new content such as books, movies, music to users based on past ratings given by users. A collaborative filtering (CF) based recommender system uses the user-item rating matrix, $\boldsymbol{A} \in \mathbb{R}^{n \times m}$ as the primary data source. This matrix is usually very sparse with lots of missing values. The element $\boldsymbol{A}_{ij}$  of matrix $\boldsymbol{A}$ ($n$ items by $m$ users) represents the rating given by user $j$ on item $i$. So, the paper aims to find the low-rank approximation of $\boldsymbol{A}$, denoted by $\boldsymbol{X}$ in the paper. The rating matrix, $\boldsymbol{A}$ can be represented by the low rank approximation, $\boldsymbol{X}$ plus a zero-mean Gaussian noise matrix $\boldsymbol{Z}$.\\
+$\boldsymbol{X}$ can be represented as the product of two non-negative matrices, $\boldsymbol{U}, \boldsymbol{V}$. The column vectors of $\boldsymbol{U}$ are the dictionary basis vectors and the values in the columns of $\boldsymbol{V}$ are dictionary coefficients. \\
+In the context of the collaborative filtering problem:
+\begin{itemize}
+    \item The column vectors of $\boldsymbol{U} \in \mathbb{R}^{n \times k}$ represent the rating profiles from $k$ user communities.
+    \item The column vectors of $\boldsymbol{V} \in \mathbb{R}^{k \times m}$ represent a particular user's affinities for all user communities. 
+\end{itemize} 
+The NMF problem here is to minimize $\|\boldsymbol{A}-\boldsymbol{U}\boldsymbol{V}\|_F^2$. The multiplicative update and the normalization performed on the elements of $\boldsymbol{U}, \boldsymbol{V}$ are given in equations 2.1 and 2.2 respectively in the paper. The paper further modifies NMF into \textbf{Weighted NMF}, the update equations for which are given by equations 3.3 and 3.4 in the paper. WNMF is guaranteed to converge but will not necessarily have a global optimum. Also it is dependent on the initialization of $\boldsymbol{U}, \boldsymbol{V}$.
+
+
+ \end{document}
+
+

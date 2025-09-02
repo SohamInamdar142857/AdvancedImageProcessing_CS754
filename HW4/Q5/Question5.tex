@@ -1,0 +1,49 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{floatrow}
+\usepackage[a4paper,bindingoffset=0.2in,left=0.5in,right=0.5in,top=0.5in,bottom=1in, footskip=0.25in]{geometry}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\title{CS754 : Assignment 4}
+\date{}
+\begin{document}
+\maketitle
+\section*{Question}
+Read the paper `Recent Advances in Phase Retrieval' at \url{https://ieeexplore.ieee.org/document/7559964} written by Eldar et al. A local copy is also uploaded in the homework folder. Your task is to answer the following questions:
+\begin{enumerate}
+\item With proper mathematical equations, define the problem of Fourier phase retrieval and real-valued phase retrieval.\\
+\textbf{Ans.} In Fourier phase retrieval, the problem is to recover the unknown signal $x_0 \in C^n$ from its Fourier magnitude measurements $y=|Fx_0|^2$ where 
+F represents the Fourier transform operator and the magnitude is taken component-wise. Mathematically, it can be represented as:
+\begin{align*}
+    Given, y=|Fx_0|^2\\
+    Find: x_0
+\end{align*}
+This problem is ill-posed due to the loss of phase information in the Fourier magnitude measurements.\\
+In real-valued phase retrieval, the problem is similar to Fourier phase retrieval, but the unknown signal $x_0 \in R^n$ is assumed to be real-valued. The measurements obtained are still in terms of the Fourier magnitude, but the signal is constrained to be real-valued. Mathematically, it can be represented as:
+\begin{align*}
+    Given, y=|Fx_0|^2, x_0 \text{ is real-valued }\\
+    Find: x_0
+\end{align*}
+Both Fourier phase retrieval and real-valued phase retrieval suffer from the loss of phase information, making them ill-posed inverse problems. To address this, additional information or structure needs to be imposed on the signal or additional intensity measurements need to be collected. \\We can also consider a general phase retrieval setting in which we receive $y=|Ax_0|^2$ for some know matrix $A \in C^{m \times n}$ ($R^{m \times n}$ for real-valued phase retrieval). We then seek
+to solve the following program:
+\begin{align*}
+    \text{find } x \text{ subject to } |Ax|^2=y, x \in S \text{ where S is either all of $C^n/R^n$ or the set of k-sparse vectors.} 
+\end{align*}
+\item Explain how the real-valued phase retrieval problem is expressed in the form in equation (3)? How is the matrix $\boldsymbol{X}$ created from the signal $\boldsymbol{x}$? \\
+\textbf{Ans.} In real-valued phase retrieval problem, we assume $A \in R^{m \times n}$ and $x \in R^n$ ($S=R^n$). Since, A is a real matrix, $a_i^T$ denote the ith row
+of A where $a_i$ is the ith column of A. We take $\boldsymbol{A}$ to be a function that maps Hermitian matrices X to vectors $y \in R^m$ such that $y[i]=a_i^T X a_i$ ($\boldsymbol{A}$ is linear). We can construct matric X as $xx^T$ for every $x \in R^n$. We also have $\boldsymbol{A}(xx^T)=|Ax|^2$ or every $x \in R^n$. The mathematical form is:
+\begin{align*}
+    \text{find } X \text{ subject to } \boldsymbol{A}(X)=Y,\\
+    x \geq, rank(X)=1.
+\end{align*}
+\item Why is the rank 1 constraint imposed on $\boldsymbol{X}$?\\
+\textbf{Ans.} The rank 1 constraint on X is imposed to encourage the recovery of a signal with a simpler structure. By constraining the rank of X to be 1, it encourages X to be a low-rank matrix, which in turn encourages sparsity in the representation of the signal. Ideally, in some scenarios (especially with 2D or higher dimensional Fourier transforms), imposing a rank 1 constraint on X can guarantee a unique solution (up to trivial ambiguities) that recovers the original signal.
+\item In the alternative form of PhaseLift, why is the trace of $\boldsymbol{X}$ minimized instead of the nuclear norm?\\
+\textbf{Ans.} The trace of X is minimized instead of the nuclear norm as the nuclear norm represents the sum of the singular values of a matrix. While it effectively promotes low-rank matrices, it's non-differentiable, making it challenging to directly minimize in optimization algorithms whereas the trace of a matrix is the sum of its diagonal elements. It's a convex function and easier to optimize compared to the nuclear norm. While minimizing the trace doesn't guarantee the lowest possible rank, it often encourages the matrix X to have a low rank in practice. According to the paper, this technique is typically tight and robust to noise whenever A is “sufficiently random” and the number of measurements m is appropriately large.
+\item What is the lower bound on the number of measurements (via Gaussian random matrices or Fourier matrices) that is required for successful recovery of $\boldsymbol{X}$ using this method? \\
+\textbf{Ans.} The lower bound on the number of measurements (via Gaussian random matrices or Fourier matrices) that is required for successful recovery of X using this method is $\Omega(n poly logn)$ i.e. $m\geq\Omega(n poly logn)$
+\end{enumerate}
+\end{document}

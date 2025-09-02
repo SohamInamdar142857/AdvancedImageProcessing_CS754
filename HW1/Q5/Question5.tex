@@ -1,0 +1,22 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{floatrow}
+\usepackage[a4paper,bindingoffset=0.2in,left=0.5in,right=0.5in,top=0.5in,bottom=1in, footskip=.25in]{geometry}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\title{CS754 : Assignment 1}
+\date{}
+\begin{document}
+\maketitle
+\section*{Question}
+In the first lecture, we looked at several image restoration problems. Recall that image restoration is the process of reversing a degradation effect induced in an image, and the output is the so called `restored image'. We looked at four restoration problems: image denoising (noise removal), image deblurring (removal of blur as well as noise), image inpainting (filling in holes in an image) and reflection removal. Your job is to perform a google search and find out a research paper which tackles any \emph{other} image restoration problem. In your report, write down the title of the paper, the venue and year of publication, and describe the specific restoration problem that is tackled in the paper. Possible venues: conferences such as IEEE CVPR, IEEE ICCV and ECCV; journals such as IEEE TIP, IEEE TCI, IEEE TPAMI, SIAM Journal on Imaging Sciences.
+\section*{Solution}
+\begin{itemize}
+    \item \textbf{Title of the paper} - Underwater Image Restoration Using Color-Line Model
+    \item \textbf{Venue and Year of publication} - IEEE(IEEE Transactions on Circuits and Systems for Video Technology) published in 2018
+    \item \textbf{Description} - Underwater images typically suffer from low visibility and severe colorcast due to scattering and absorption. In this letter, a novel method was proposed to handle the scattering and absorption problems of light with different wavelengths based on the color-line model. They filtered out image patches that exhibit the characteristics of the color-line prior and recover the color line of the patches. Then, the local transmission for each patch is estimated based on the offsets of the color lines along the background-light vector from the origin. They also developed an optimization function to derive the local transmission and to obtain the solution in the underwater environment. Experimental results were presented to show that the proposed method can produce high-quality underwater images with relatively genuine colors, natural appearance, and improved contrast and visibility.
+\end{itemize}
+\end{document} 

@@ -1,0 +1,100 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{floatrow}
+\usepackage[a4paper,bindingoffset=0.2in,left=0.5in,right=0.5in,top=0.5in,bottom=1in, footskip=0.25in]{geometry}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\newcommand{\x}{\boldsymbol{x}}
+\newcommand{\s}{\boldsymbol{\hat{x}}}
+\newcommand{\mx}{\mathcal{X}}
+\newcommand{\h}{\boldsymbol{h}}
+\newcommand{\A}{\boldsymbol{A}}
+\newcommand{\as}{\boldsymbol{a}}
+\newcommand{\ho}{\boldsymbol{h}_0}
+\newcommand{\xx}{\boldsymbol{x}_{\mathcal{X}}}
+\newcommand{\n}[1]{\|#1\|_1}
+\newcommand{\nn}[1]{\|#1\|_2}
+
+\title{CS754 : Assignment 2}
+\date{}
+\begin{document}
+\maketitle
+\section*{Question}
+Refer to Theorem 1 and its proof in the paper `Stable restoration and separation of approximately sparse signals', a copy of which is placed in the homework folder. This theorem is same as Theorem 5 in our lecture slides. Its proof is in Appendix A. Your task is to justify various steps of the proof using standard equalities and inequalities. There are 20 steps in all, and each step carries 1.5 points.
+\section*{Solution}
+\textbf{Theorem} - Let $\boldsymbol{z} = \boldsymbol{Ax}+\boldsymbol{n}$, $\|\boldsymbol{n}\|_2 \leq \epsilon$ and $\mathcal{X}=supp_{n_x}(\boldsymbol{x})=arg min_{\mathcal{X} \in \sum_{n_x}}\|\boldsymbol{x}-\boldsymbol{x_{\mathcal{X}}}\|$ where the set $\sum_{n_x}$ contains all support sets of size $n_x$ corresponding to perfectly $n_x$-sparse vectors having the same dimension as $\x$ and $n_x$ is the sparcity level $\|\x\|_0$. Let $\mu_a$ be the coherence parameter of the dictionary $\boldsymbol{A}$ and $n_x < \frac{1}{2}(1+\frac{1}{\mu_a})$, then the solution $\s$ of the convex program\\
+\begin{center}
+    minimize $\|x^*\|_1$ subject to $\|z-Ax^*\|_2 \leq \eta$ with $\epsilon \leq \eta$ satifies
+\end{center}
+$\|\x-\s\|_2\leq C_0 (\epsilon + \eta) + C_1 \|\x-\x_\mathcal{X}\|_1$, where both (non-negative) constants $C_0$ and $C_1$ depend on $\mu_a$ and $n_x$.
+
+\noindent \textbf{Proof} - Let $\h=\s-\x$, where $\s$ denotes the solution of BPDN and $\x$ is the vector to be recovered. Further, we define $\ho=\boldsymbol{P}_{\mx}\h$ where $\mx$ is $supp_{n_x}(\boldsymbol{x})$ and $P_{\mx}$ is a matrix which chooses the indices according to the support vector $\mx$.
+\subsubsection*{Cone constraints}
+Let $e_0=2\|\x-\x_\mx\|_1=2\|\x_{\mx^c}\|$ with $\xx=\boldsymbol{P}_{\mx}\x$. We know that the solution $\s$ satisfies $\|\x\|_1\geq \|\s\|_1$ since, $\s$ is obtained on minimizing the P2 problem which is even satified by $\x$ since $\epsilon \leq \eta$. Now,
+\begin{align*}
+        \|\x\|_1 &\geq \|\s\|_1\\
+        &= \|\s_\mx\|_1 + \|\s_{\mx^c}\|_1 \\
+        &= \|\ho+\xx\|_1 + \|\h-\ho+\x_{\mx^c}\|_1 \tag{Since, $\h=\s-\x$}\\
+        &\geq -\|\ho\|_1+\|\xx\|_1 + \|\h-\ho\|_1-\|\x_{\mx^c}\|_1\tag{using reverse triangle inequality on both terms}\\
+        \intertext{Now,}
+        \|\h-\ho\|_1 &\leq \|\ho\|_1+\|\x\|_1-\|\x_{\mx}\|_1+\|\x_{\mx^c}\|_1 \leq \|\ho\|_1+\|\x-\x_{\mx}\|_1+\|\x_{\mx^c}\|_1 \leq \|\ho\|_1+\frac{e_0}{2}+\frac{e_0}{2} \tag{Since, $e_0=2\|\x-\x_\mx\|_1=2\|\x_{\mx^c}\|$}\\
+        \|\h-\ho\|_1 &\leq \|\ho\|_1+e_0 \tag{1}\\
+        \n{\h}-\n{\ho} &\leq \|\h-\ho\|_1 \leq \|\ho\|_1+e_0 \tag{Reverse triangle inequality}\\
+        \n{\h}-\n{\ho} &\leq \|\ho\|_1+e_0\\
+        \n{\h} &\leq 2\n{\ho}+e_0 \tag{2}
+\end{align*}
+
+\subsubsection*{Tube constraints}
+Consider a vector $\boldsymbol{Ah}$
+\[  \nn{Ah}=\nn{\A\s-\A\x-\boldsymbol{z}+\boldsymbol{z}} = \nn{\A\s-\boldsymbol{z}-(\A\x-\boldsymbol{z})} \leq \nn{\A\s-\boldsymbol{z}}+\nn{\A\x-\boldsymbol{z}} \leq \eta + \epsilon \tag{3}  \]
+The above expression is the result of applying triangle inequality on $\nn{\A\s-\boldsymbol{z}-(\A\x-\boldsymbol{z})}$ and using the fact that $\nn{\boldsymbol{z}-\A\x}=\nn{\boldsymbol{n}} \leq \epsilon$ and $\s$ is the solution with minimum n1 norm which satifies $\nn{\boldsymbol{z}-\A\s}\leq \eta$.
+
+\subsubsection*{Coherence-based restricted isometry property (RIP)}
+Our defined $\ho$ is perfectly $n_x$ sparse, applying Gersgorin's disc theorem to $\nn{\A\ho}^2$ yields,
+\[ (1-\mu_a(n_x-1))\nn{\ho}^2\leq \nn{\A\ho}^2=|\ho^H\A^H\A\ho| \leq (1+\mu_a(n_x-1))\nn{\ho}^2 \tag{4}\]
+
+\subsubsection*{Bounding the error $\nn{\ho}$ on the signal support}
+We aim to bound the $\nn{\ho}$ on support set $\mx$. Consider, $|\h^H\A^H\A\ho|$.
+\begin{align*}
+        |\h^H\A^H\A\ho| &= |(\ho+\h-\ho)^H\A^H\A\ho|=|\ho^H\A^H\A\ho+(\h-\ho)^H\A^H\A\ho|\\
+        &\geq |\ho^H\A^H\A\ho|-|(\h-\ho)^H\A^H\A\ho|\tag{Reverse triangle inequality}\\
+        &\geq (1-\mu_a(n_x-1))\nn{\ho}^2 -|\sum_{k \in \mx}\sum_{l \in \mx^c} [\ho^H]_k \as_k^H \as_l[\h]_l|\tag{Using RIP Property (4)}\\
+        &\geq (1-\mu_a(n_x-1))\nn{\ho}^2-\mu_a|\sum_{k \in \mx}[\ho^H]_k||\sum_{l \in \mx^c}[\h]_l|\tag{$\mu_a \geq |\as_k^H \as_l| \forall k \neq l$}\\
+        &= (1-\mu_a(n_x-1))\nn{\ho}^2-\mu_a\n{\ho}\n{\h-\ho} \tag{$|\sum_{k \in \mx}[\ho^H]_k|=\n{\ho} and |\sum_{l \in \mx^c}[\h]_l|=\n{\h-\ho}$}\\
+        &\geq (1-\mu_a(n_x-1))\nn{\ho}^2-\mu_a\n{\ho}(\n{\ho}+e_0) \tag{Using (1)}\\
+        &\geq (1-\mu_a(n_x-1))\nn{\ho}^2-\mu_a n_x \nn{\ho}^2-\mu_a \sqrt{n_x}\nn{\ho} e_0 \tag{Power-Mean inequality($\frac{1}{\sqrt{n_x}}\nn{\ho} \geq \frac{1}{n_x}\n{\ho}$)}\\
+        &= (1-\mu_a(2n_x-1))\nn{\ho}^2-\mu_a \sqrt{n_x}\nn{\ho} e_0\\
+        \intertext{Now, if $(1-\mu_a(2n_x-1))>0$ (given constraint in theorem) and $\ho \neq \boldsymbol{0}_{N_a \times 1}$(o.w trivial as $\nn{\ho} = 0$). then $\nn{\ho}$ is bounded as:}
+        \nn{\ho} &\leq \frac{|\h^H\A^H\A\ho|+\mu_a\sqrt{n_x}\nn{\ho} e_0}{(1-\mu_a(2n_x-1))\nn{\ho}} \tag{Rearranging above expression}\\
+        &\leq \frac{\nn{\A\h}\nn{\A\ho}+\mu_a\sqrt{n_x}\nn{\ho} e_0}{(1-\mu_a(2n_x-1))\nn{\ho}} \tag{Cauchy–Schwarz inequality}\\
+        &\leq \frac{(\eta+\epsilon)\sqrt{(1+\mu_a(n_x-1))}\nn{\ho}+\mu_a\sqrt{n_x}\nn{\ho} e_0}{(1-\mu_a(2n_x-1))\nn{\ho}} \tag{Using (3) and (4)}\\
+        &= \frac{(\eta+\epsilon)\sqrt{(1+\mu_a(n_x-1))}+\mu_a\sqrt{n_x} e_0}{(1-\mu_a(2n_x-1))} \tag{5}
+\end{align*}
+
+\subsubsection*{Bounding the recovery error $\nn{\h}$}
+Lets first bound $\nn{\A\h}^2$,
+\begin{align*}
+    \nn{\A\h}^2 &= \h^H\A^H\A\h = \sum_{k,l}[\h^H]_k\as_k^H\as_l[\h]_l\\
+    &=\sum_k \nn{\as_k}^2\|[\h]_k\|^2+\sum_{k,l,k \neq l}[\h^H]_k\as_k^H\as_l[\h]_l\\
+    &\geq \nn{\h}^2-\mu_a \sum_{k,l,k \neq l}|[\h^H]_k[\h]_l| \tag{Normalised columns of $\A$ ($\nn{\as_k}=1 ,\forall k$) and $\mu_a \geq |\as_k^H \as_l| ,\forall k \neq l$}\\
+    &= \nn{\h}^2-\mu_a \sum_{k,l,k \neq l}|[\h^H]_k[\h]_l|+\mu_a \sum_{k,l,k = l}|[\h^H]_k[\h]_l|-\mu_a \sum_{k,l,k = l}|[\h^H]_k[\h]_l| \tag{Adding and subtracting $\mu_a\sum_{k,l,k = l}|[\h^H]_k[\h]_l|$}\\
+    &=\nn{\h}^2+\mu_a \sum_k |[\h]_k|^2-\mu_a \sum_{k,l}|[\h^H]_k[\h]_l| \tag{Combining $k \neq l$ and k=l}\\
+    &=\nn{\h}^2+\mu_a \sum_k |[\h]_k|^2-\mu_a \sum_{k}|[\h^H]_k |\sum_l|[\h]_l|\\
+    &=\nn{\h}^2 (1+\mu_a)-\mu_a \n{\h}^2 \tag{$ \sum_k |[\h]_k|^2=\nn{\h}^2 and \sum_{k}|[\h^H]_k |=\sum_l|[\h]_l|=\n{\h}$}\\
+    \intertext{Thus,}
+    \nn{\h}^2 &\leq \frac{ \nn{\A\h}^2+\mu_a \n{\h}^2}{1+\mu_a} \tag{Rearranging above expression}\\
+    &\leq \frac{(\eta+\epsilon)^2 + \mu_a ( 2\n{\ho}+e_0)^2}{1+\mu_a} \tag{Using (2) and (3)}\\
+    \nn{\h} &\leq  \frac{\sqrt{(\eta+\epsilon)^2 + \mu_a ( 2\n{\ho}+e_0)^2}}{\sqrt{1+\mu_a}}\\
+    &\leq \frac{{(\eta+\epsilon) + \sqrt{\mu_a }( 2\n{\ho}+e_0)}}{\sqrt{1+\mu_a}} \tag{$\sqrt{a^2+b^2} \leq (a+b)$ if $a,b>0$}\\
+    &\leq \frac{{(\eta+\epsilon) + \sqrt{\mu_a }( 2\sqrt{n_x}\nn{\ho}+e_0)}}{\sqrt{1+\mu_a}} \tag{Using Power-Mean inequality($\frac{1}{\sqrt{n_x}}\nn{\ho} \geq \frac{1}{n_x}\n{\ho}$)}\\
+    &\leq \frac{{(\eta+\epsilon) + \sqrt{\mu_a }( 2\sqrt{n_x}\frac{(\eta+\epsilon)\sqrt{(1+\mu_a(n_x-1))}+\mu_a\sqrt{n_x} e_0}{(1-\mu_a(2n_x-1))}+e_0)}}{\sqrt{1+\mu_a}}\tag{Using (5)}\\
+    &=(\eta+\epsilon)(\frac{1}{\sqrt{1+\mu_a}}+2\sqrt{\mu_a n_x}\frac{\sqrt{(1+\mu_a(n_x-1))}}{(1-\mu_a(2n_x-1))(\sqrt{1+\mu_a})})\\ &+ e_0(\frac{\sqrt{\mu_a}}{\sqrt{1+\mu_a}}+2n_x (\mu_a)^{\frac{3}{2}}\frac{1}{(1-\mu_a(2n_x-1))(\sqrt{1+\mu_a})})\\
+    &=(\eta+\epsilon)(\frac{1}{\sqrt{1+\mu_a}}+2\sqrt{\mu_a n_x}\frac{\sqrt{(1+\mu_a(n_x-1))}}{(1-\mu_a(2n_x-1))(\sqrt{1+\mu_a})})\\ &+ e_0(\frac{\sqrt{\mu_a+\mu_a^2}}{(1-\mu_a(2n_x-1))})\\
+    &=C_0(\eta+\epsilon)+C_1 (\n{\x-\x_\mx}) \tag{Using $e_0=2\|\x-\x_\mx\|_1$}
+\end{align*}
+$n_x < \frac{1}{2}(1+\frac{1}{\mu_a})$ was imposed because this condition implied $(1-\mu_a(2n_x-1))>0$ which was used in the starting step of proof of expression (5) where we rearranged the expression above it. The inequality was satified because this was positive. Also, smaller the $n_x$, larger the $(1-\mu_a(2n_x-1))$ and smaller the constants $C_0$ and $C_1$.\\
+Hence, proved
+\end{document}

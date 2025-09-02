@@ -1,0 +1,168 @@
+\title{CS 754: Assignment 2: Question 1}
+\documentclass[11pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{ulem}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+
+\usepackage[margin=0.5in]{geometry}
+\begin{document}
+\maketitle
+
+
+
+\section*{Problem Statement}
+Consider a sensing matrix $\boldsymbol{\Phi}$ of size $m \times n$, each of whose columns is unit-normalized. Then prove that the mutual coherence $\mu$ of $\boldsymbol{\Phi}$ obeys $\mu \geq \sqrt{\frac{n-m}{m(n-1)}}$. To achieve this, we follow the steps below:
+\begin{enumerate}
+\item Define the matrices $\boldsymbol{D1} = \boldsymbol{\Phi}^T\boldsymbol{\Phi}$ and $\boldsymbol{D2} = \boldsymbol{\Phi \Phi}^T$. Argue why $\text{trace}(\boldsymbol{D1}) = n$.
+\item We have $\text{trace}(\boldsymbol{D2})$ equal to a dot product between vectorized forms of $\boldsymbol{D2}$ and the $m \times m$ identity matrix $\boldsymbol{I_m}$. With this in mind, argue that $\text{trace}(\boldsymbol{D2}) \leq \sqrt{m} \sqrt{\text{trace}(\boldsymbol{D2}\boldsymbol{D2}^T)}$. 
+\item Prove that $\text{trace}(\boldsymbol{D2}\boldsymbol{D2}^T) = n + \sum_{i,j;i \neq j} (\boldsymbol{\Phi_i}^t \boldsymbol{\Phi_j})^2$. 
+\item Hence prove that $n^2 \leq m(n + \sum_{i,j;i \neq j} (\boldsymbol{\Phi_i}^t \boldsymbol{\Phi_j})^2)$.
+\item Use the definition of mutual coherence, rearrange some terms in the previous result and produce the required result.
+\item When we achieve strict equality in the result? \textsf{[1 + 3 + 3 + 3 + 3 + 3 = 16 points]}
+\end{enumerate}
+
+\section*{Solution}
+\begin{enumerate}
+    \item We have $\boldsymbol{D1} = \boldsymbol{\Phi}^T\boldsymbol{\Phi}$ and $\boldsymbol{D2} = \boldsymbol{\Phi \Phi}^T$ where $\boldsymbol{\Phi}$ is an $m \times n$ matrix whose columns are unit normalized. We write $\boldsymbol{\Phi}$ in the following manner:
+    \begin{equation*}
+        \boldsymbol{\Phi}=[\boldsymbol{\Phi_1}|\boldsymbol{\Phi_2}|\boldsymbol{\Phi_3}| ... |\boldsymbol{\Phi_{n-1}}|\boldsymbol{\Phi_n}]
+    \end{equation*}
+    Here, $\forall i \in [1,n], \boldsymbol{\Phi_i}$ are column vectors, $\boldsymbol{\Phi_i} \in \mathbb{R}^{m \times 1}$ and $\boldsymbol{\Phi_i}^T\boldsymbol{\Phi_i}=1$.
+    Therefore, $\forall$ columns $\boldsymbol{\Phi_i}$, we have:
+    \begin{equation} 
+        \label{eq:1}
+        (\boldsymbol{\Phi_{1i}})^2+(\boldsymbol{\Phi_{2i}})^2 + ... +(\boldsymbol{\Phi_{mi}})^2=1
+    \end{equation}
+    Now, we have:
+    \begin{equation}
+        \label{eq:2}
+        \text{trace}(\boldsymbol{\Phi}^T\boldsymbol{\Phi})=\sum_{i=1}^{n}\boldsymbol{\Phi_i}^T\boldsymbol{\Phi_i}= \sum_{i=1}^{n} (\boldsymbol{\Phi_{1i}})^2+(\boldsymbol{\Phi_{2i}})^2 + ... +(\boldsymbol{\Phi_{mi}})^2=\sum_{i=1}^{n} 1=n
+    \end{equation}
+    Also, since $\text{trace}(AB)=\text{trace}(BA)$ holds for any 2 matrices $A$ and $B$, $\text{trace}(D1)=\text{trace}(D2)=n$
+
+    \item $\text{trace}(\boldsymbol{D2})$ is the sum of all the diagonal elements of $D2$ which can be written as the dot product between vectorized forms of $\boldsymbol{D2}$ and the $m \times m$ identity matrix $\boldsymbol{I_m}$. We have the \textbf{Cauchy-Schwarz} inequality which states:
+    \[
+    |a \cdot b| \leq \|a\| \|b\|
+    \]
+    Now, magnitude of vectorized form of identity matrix is $\sqrt{(1 + 1 + 1...+ 1)\text{m times}}=\sqrt{m}$. \\
+    Magnitude of vectorized form of $\boldsymbol{D2}=$ $\sqrt{\sum_{i=1}^{m}\sum_{j=1}^{m} d_{ij}^2}$ where $d_{ij}$ denotes the element of $i$th  row and $j$th column of $\boldsymbol{D2}$.
+
+    Now, consider the product $\boldsymbol{D2}\boldsymbol{D2}^T$:
+    \[
+        (\boldsymbol{D2}\boldsymbol{D2}^T)_{ii}=\sum_{j=1}^{m} d_{ij}^2
+    \]
+    Therefore,
+    \[
+        \text{trace}(\boldsymbol{D2}\boldsymbol{D2}^T)=\sum_{i=1}^{m}\sum_{j=1}^{m} d_{ij}^2
+    \]
+    Hence, we obtain that the magnitude of vectorized form of $\boldsymbol{D2}$=$\sqrt{\text{trace}(\boldsymbol{D2}\boldsymbol{D2}^T)}$
+    Now, we apply the Cauchy-Schwarz inequality to obtain:
+    \begin{equation}
+        \text{trace}(\boldsymbol{D2}) \leq \sqrt{m} \sqrt{\text{trace}(\boldsymbol{D2}\boldsymbol{D2}^T)}
+    \end{equation}
+
+    \item We have, $\text{trace}(\boldsymbol{D2}\boldsymbol{D2}^T)=\sum_{i=1}^{m}\sum_{j=1}^{m} d_{ij}^2$. Also, we know that, for any two matrices $A$ and $B$ of same dimensions, we have the following formula:
+    \[
+        \text{trace}(A^TB)=\text{trace}(AB^T)=\sum_{i=1}^{m}\sum_{j=1}^{n}a_{ij}b_{ij}
+    \]
+    Also:
+    \[
+        \boldsymbol{D2}\boldsymbol{D2}^T= \boldsymbol{\Phi \Phi}^T \boldsymbol{\Phi \Phi}^T
+    \]
+    In the above formula put $A=\boldsymbol{\Phi}$ and $B=\boldsymbol{\Phi \Phi}^T\boldsymbol{\Phi}$:
+    \[
+        \text{trace}(\boldsymbol{D2}\boldsymbol{D2}^T)=\text{trace}(\boldsymbol{\Phi \Phi}^T \boldsymbol{\Phi \Phi}^T)=\text{trace}(\boldsymbol{\Phi}^T\boldsymbol{\Phi} \boldsymbol{\Phi}^T\boldsymbol{\Phi})=\text{trace}(\boldsymbol{D1}\boldsymbol{D1}^T)
+    \]
+    We have, $\boldsymbol{D1} = \boldsymbol{\Phi}^T\boldsymbol{\Phi}=\boldsymbol{D1}^T$:
+    \[
+    \boldsymbol{D1}_{ij}=(\boldsymbol{\Phi_i}^t \boldsymbol{\Phi_j})
+    \]
+    In the previous part, we have proved that, $\text{trace}(\boldsymbol{D1}\boldsymbol{D1}^T)$ equals the sum of squares of all elements of $\boldsymbol{D1}$.
+    Hence,
+    \[
+        \text{trace}(\boldsymbol{D1}\boldsymbol{D1}^T)=\sum (\boldsymbol{\Phi_i}^t \boldsymbol{\Phi_j})^2
+    \]
+    \[
+        \text{trace}(\boldsymbol{D2}\boldsymbol{D2}^T)=\text{trace}(\boldsymbol{D1}\boldsymbol{D1}^T)=\sum_{i,j;i = j} (\boldsymbol{\Phi_i}^t \boldsymbol{\Phi_j})^2 +\sum_{i,j;i \neq j} (\boldsymbol{\Phi_i}^t \boldsymbol{\Phi_j})^2
+    \]
+    Since, each column of $\boldsymbol{\Phi}$ is unit normalized, we get:
+     \[
+        \text{trace}(\boldsymbol{D2}\boldsymbol{D2}^T)=\text{trace}(\boldsymbol{D1}\boldsymbol{D1}^T)=\sum_{i,j;i = j} 1 +\sum_{i,j;i \neq j} (\boldsymbol{\Phi_i}^t \boldsymbol{\Phi_j})^2
+    \]
+    Hence, we finally obtain:
+    \[
+        \text{trace}(\boldsymbol{D2}\boldsymbol{D2}^T) = n + \sum_{i,j;i \neq j} (\boldsymbol{\Phi_i}^t \boldsymbol{\Phi_j})^2
+    \]
+    
+
+    \item From the above part, we have:
+    \[
+        \text{trace}(\boldsymbol{D2}\boldsymbol{D2}^T) = n + \sum_{i,j;i \neq j} (\boldsymbol{\Phi_i}^t \boldsymbol{\Phi_j})^2
+    \]
+    Also, from part 2 we have:
+    \[
+    \text{trace}(\boldsymbol{D2}) \leq \sqrt{m} \sqrt{\text{trace}(\boldsymbol{D2}\boldsymbol{D2}^T)}
+    \]
+    Since, $\text{trace}({D2})=\text{trace}({D1})=n$, using the above 2 equations, we obtain:
+    \[
+    n \leq \sqrt{m} \sqrt{n + \sum_{i,j;i \neq j} (\boldsymbol{\Phi_i}^t \boldsymbol{\Phi_j})^2}
+    \]
+    Squaring both sides, we get: 
+    \[
+        n^2 \leq m\Bigg(n + \sum_{i,j;i \neq j} (\boldsymbol{\Phi_i}^t \boldsymbol{\Phi_j})^2\Bigg)
+    \]
+
+    \item \textbf{Mutual Coherence} is defined in the following manner:
+    \[
+        \mu(\boldsymbol{\Phi})=\max_{i,j;i \neq j} \frac{\boldsymbol{\Phi}_{i}^t \boldsymbol{\Phi}_{j} }{\|\boldsymbol{\Phi}_{i}\|_2 \|\boldsymbol{\Phi}_{j}\|_2}
+    \]
+    Since columns of $\boldsymbol{\Phi}$ are unit normalised, the above formula reduces to:
+    \[
+        \mu(\boldsymbol{\Phi})=\max_{i,j;i \neq j} \boldsymbol{\Phi}_{i}^t \boldsymbol{\Phi}_{j} 
+    \]
+    We can say that:
+    \[
+        \boldsymbol{\Phi_i}^t \boldsymbol{\Phi_j} \leq \max_{i,j;i \neq j} \boldsymbol{\Phi}_{i}^t \boldsymbol{\Phi}_{j} 
+    \]
+    Adding up both sides in the following manner:
+    \[
+        \sum_{i,j;i \neq j} (\boldsymbol{\Phi_i}^t \boldsymbol{\Phi_j})^2 \leq  \sum_{i,j;i \neq j} \mu(\boldsymbol{\Phi})
+    \]
+    Note, that the summation on the right side of the inequality will have $n(n-1)$ terms. Hence, we have:
+    \[
+        \sum_{i,j;i \neq j} (\boldsymbol{\Phi_i}^t \boldsymbol{\Phi_j})^2 \leq n(n-1) (\mu(\boldsymbol{\Phi}))^2
+    \]
+    Using the inequality obtained in the previous part, we have:
+    \[
+         n^2 \leq m\Bigg(n + \sum_{i,j;i \neq j} (\boldsymbol{\Phi_i}^t \boldsymbol{\Phi_j})^2\Bigg) \leq m\Bigg(n + n(n-1) (\mu(\boldsymbol{\Phi}))^2\Bigg)
+    \]
+    Rearranging the terms, we get:
+    \[
+    n^2-mn \leq  mn(n-1) (\mu(\boldsymbol{\Phi}))^2
+    \]
+    Finally, we obtain:
+    \[ 
+        \mu(\boldsymbol{\Phi}) \geq \sqrt{\frac{n-m}{m(n-1)}}
+    \]
+
+    \item In the course of our proof, we have used two inequalities, hence, if we have equality in those steps we will achieve strict equality. For that we need:
+    \[
+        \boldsymbol{\Phi \Phi}^T= \boldsymbol{I_m}
+    \]
+    This means that rows of $\boldsymbol{\Phi}$ should also be \textbf{unit normalized}.
+    Also we will need:
+    \[
+        \boldsymbol{\Phi_i}^t \boldsymbol{\Phi_j}= k
+    \]
+    where $k$ is a constant, for all $i,j$. This means that any pair $\boldsymbol{\Phi_i}, \boldsymbol{\Phi_j}$ have the same angle between them.
+\end{enumerate}
+
+\end{document}
+
+

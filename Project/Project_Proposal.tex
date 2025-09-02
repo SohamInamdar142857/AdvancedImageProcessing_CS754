@@ -1,0 +1,46 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{floatrow}
+\usepackage[a4paper,bindingoffset=0.2in,left=0.6in,right=0.6in,top=0.3in,bottom=0.3in, footskip=0.9in]{geometry}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{csquotes}
+
+\title{CS754 : Project Proposal \\ Prior image constrained compressed sensing (PICCS)}
+\author{
+  Anuj Gupta\\
+  \texttt{21D070014}
+  \and
+  Mayank Gupta\\
+  \texttt{210101002}
+  \and
+  Soham Inamdar\\
+  \texttt{210100149}}
+
+\date{}
+\begin{document}
+\maketitle
+\section*{Introduction}
+The paper to be implemented is \enquote{Prior image constrained compressed sensing (PICCS): A method to accurately reconstruct dynamic CT images from highly undersampled projection data sets} by Guang-Hong Chen, Jie Tang, and Shuai Leng. When X-ray CT images are reconstructed using filtered backprojection algorithms, streaking artifacts are observed in the reconstructed images. The method described in this paper exploits spatial-temporal coorelations in dynamic CT images to sparsify dynamic CT image sequences followed by compressed sensing reconstruction method to reconstruct the target image sequences.
+
+\section*{Description}
+Computational Tomography (CT) images are not sparse in original pixel representation, therefore, we need to apply sparsifying transforms like discrete gradient transforms and wavelet transforms followed by standard compressed sensing to reconstruct the sparsified image and an “inverse”
+sparsifying transform to transform the sparsified image back to the target image. Here, the CS image reconstruction algorithm was generalized to reconstruct dynamic
+CT image sequences by scanning the same image slice or the same image volume many times. Dynamic data acquisitions can be prescribed in an interleaved pattern such that the
+union of the dynamic data sets form a composite data set which satisfies the Shannon/Nyquist sampling requirements. Here, a prior image (XP), reconstructed using the standard
+filtered backprojection (FBP) reconstruction algorithm from the union of the interleaved dynamic projection data sets, was utilized to constrain the CS image reconstruction method.
+
+\section*{Further scope and extensions}
+\begin{itemize}
+  \item In the paper, only the discrete gradient and wavelet transform has been tried for the compressed sensing basis. We aim to try the DCT and DFT basis. We can even try other basis like the curvelet transform, which we haven't covered in the course (so far). 
+  \item For the constrained optimisation problem in the paper, we can even try optimising the dual of the given problem. Using the dual, we can use different kernels and even try non linear methods, which can help us achieve faster optimisation methods. We can even try Accelerated Gradient Descent and Heavy ball method in the gradient descent. 
+\end{itemize}
+
+\section*{Dataset sources}
+\begin{itemize}
+  \item https://sites.google.com/site/aacruzr/image-datasets
+  \item https://www.kaggle.com/datasets/kmader/siim-medical-images
+\end{itemize}
+\end{document}

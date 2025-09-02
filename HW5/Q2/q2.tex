@@ -1,0 +1,100 @@
+ \title{CS 754: Assignment 5: Question 2}
+\documentclass[11pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{ulem}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+
+\usepackage[margin=0.5in]{geometry}
+\begin{document}
+\maketitle
+
+\newcommand{\X}{\boldsymbol{X}}
+\newcommand{\y}{\boldsymbol{y}}
+\newcommand{\w}{\boldsymbol{w}}
+\newcommand{\nub}{\boldsymbol{\nu}}
+\newcommand{\betab}{\boldsymbol{\beta}}
+\newcommand{\n}[1]{\|#1\|_1}
+\newcommand{\nn}[1]{\|#1\|_2}
+\newcommand{\lam}{\lambda_{N}}
+
+
+\section*{Problem Statement}
+How will you solve for the minimum of the following objective functions: (1) $J(\boldsymbol{A_r}) = \|\boldsymbol{A}-\boldsymbol{A_r}\|^2_F$, where $\boldsymbol{A}$ is a known $m \times n$ matrix of rank greater than $r$, and $\boldsymbol{A_r}$ is a rank-$r$ matrix, where $r < m, r < n$. (2) $J(\boldsymbol{R}) = \|\boldsymbol{A}-\boldsymbol{R} \boldsymbol{B}\|^2_F$, where $\boldsymbol{A} \in \mathbb{R}^{n \times m}, \boldsymbol{B} \in \mathbb{R}^{n \times m}, \boldsymbol{R} \in \mathbb{R}^{n \times n}, m > n$ and $\boldsymbol{R}$ is constrained to be orthonormal. Note that $\boldsymbol{A}$ and $\boldsymbol{B}$ are both known. \\
+In both cases, explain briefly any one situation in image processing where the solution to such an optimization problem is required. \textsf{[5+5+5+5=20 points]}
+
+
+\section*{Solution}
+
+\begin{enumerate}
+    \item  $J(\boldsymbol{A_r}) = \|\boldsymbol{A}-\boldsymbol{A_r}\|^2_F$, where $\boldsymbol{A}$ is a known $m \times n$ matrix of rank greater than $r$, and $\boldsymbol{A_r}$ is a rank-$r$ matrix, where $r < m, r < n$.
+
+    So, basically we need to find an approximation of the matrix $\boldsymbol{A}$ with rank $r$. For this we use the following method:
+    \begin{itemize}
+        \item We compute the SVD of $\boldsymbol{A} = \boldsymbol{U}\boldsymbol{S}\boldsymbol{V}^T$, where $\boldsymbol{S}$ is a $m \times n$ matrix whose diagonal elements are the singular values of A and all other elements are zero. $\boldsymbol{U}$ and $\boldsymbol{V}$ contain the singular vectors of $\boldsymbol{A}$.
+        \item Now, we construct $\boldsymbol{S_r}$ which is a $ r \times r$ diagonal matrix with the $r$ largest singular values of matrix $\boldsymbol{A}$. Similarly, we consider $\boldsymbol{U_r} \in \mathbb{R}^{m \times r}$ and $\boldsymbol{V_r} \in \mathbb{R}^{n \times r}$ which contain the singular vectors corresponding to the $r$ largest singular values and we compute $\boldsymbol{A_r} = \boldsymbol{U_r}\boldsymbol{S_r}\boldsymbol{V_r}^T$.
+        \item This can be mathematically explained by the following equation:
+        \[
+        \|A\|_F = \sqrt{\sum_i \sigma_i^2}
+        \]
+        where $\sigma_i$ are the singular values of matrix $A$.
+    \end{itemize}
+    Application of the following optimization problem is: \\
+    PCA is one very obvious application where we choose the $k$ largest eigenvalues of a matrix and hence obtain a rank $k$ approximation of the covariance matrix. It is also used in \textbf{KSVD} to obtain the 1-rank approximation of the error matrix, $\boldsymbol{E}$.
+
+
+
+    \item $J(\boldsymbol{R}) = \|\boldsymbol{A}-\boldsymbol{R} \boldsymbol{B}\|^2_F$, where $\boldsymbol{A} \in \mathbb{R}^{n \times m}, \boldsymbol{B} \in \mathbb{R}^{n \times m}, \boldsymbol{R} \in \mathbb{R}^{n \times n}, m > n$ and $\boldsymbol{R}$ is constrained to be orthonormal. Note that $\boldsymbol{A}$ and $\boldsymbol{B}$ are both known.
+    This is known as the \textbf{Orthogonal Procrustes} problem.
+    \begin{equation} \label{eq1}
+    \begin{split}
+    \|\boldsymbol{A}-\boldsymbol{R} \boldsymbol{B}\|^2_F & = \text{trace}((\boldsymbol{A}-\boldsymbol{R}
+    \boldsymbol{B})^T (\boldsymbol{A}-\boldsymbol{R} \boldsymbol{B})) \\
+    & = \text{trace}(\boldsymbol{A}^T\boldsymbol{A}) + \text{trace}(\boldsymbol{B}^T\boldsymbol{R}^T\boldsymbol{R}\boldsymbol{B}) -2\text{trace} (\boldsymbol{A}^T\boldsymbol{R}\boldsymbol{B}) \\
+    & = \text{trace}(\boldsymbol{A}^T\boldsymbol{A}) + \text{trace}(\boldsymbol{B}^T\boldsymbol{B}) -2\text{trace} (\boldsymbol{A}^T\boldsymbol{R}\boldsymbol{B})
+    \end{split}
+    \end{equation}
+    Since, $\boldsymbol{A}, \boldsymbol{B}$ are known the problem is now equivalent to maximizing trace$(\boldsymbol{A}^T\boldsymbol{R}\boldsymbol{B})$
+    \begin{equation} \label{eq2}
+    \begin{split}
+    \text{trace} (\boldsymbol{A}^T\boldsymbol{R}\boldsymbol{B}) & = \text{trace} (\boldsymbol{R}\boldsymbol{B}\boldsymbol{A}^T)
+    \end{split}
+    \end{equation}
+    Now, we perform SVD on $\boldsymbol{B}\boldsymbol{A}^T$, to get $\boldsymbol{B}\boldsymbol{A}^T = \boldsymbol{U}\boldsymbol{S}\boldsymbol{V}^T$.
+    \begin{equation} \label{eq2}
+    \begin{split}
+     \text{trace} (\boldsymbol{R}\boldsymbol{B}\boldsymbol{A}^T) & =  \text{trace} (\boldsymbol{R}\boldsymbol{U}\boldsymbol{S}\boldsymbol{V}^T) \\
+     & =  \text{trace} (\boldsymbol{S}\boldsymbol{V}^T\boldsymbol{R}\boldsymbol{U})
+    \end{split}
+    \end{equation}
+    Now, if we consider $\boldsymbol{X} = \boldsymbol{V}^T\boldsymbol{R}\boldsymbol{U}$:
+    \begin{equation} \label{eq2}
+    \begin{split}
+     \boldsymbol{X}^T\boldsymbol{X} & = \boldsymbol{U}^T\boldsymbol{R}^T\boldsymbol{V}\boldsymbol{V}^T\boldsymbol{R}\boldsymbol{U} \\
+     & = \boldsymbol{I}
+    \end{split}
+    \end{equation}
+    So, we need to choose an orthogonal matrix, $\boldsymbol{X}$ such that trace$((\boldsymbol{S}\boldsymbol{X})$ is maximum. A clear choice is $X=I$.
+    So,
+    \[
+    \boldsymbol{V}^T\boldsymbol{R}\boldsymbol{U}=\boldsymbol{I}
+    \]
+    which finally gives us:
+    \[
+    \boldsymbol{R} = \boldsymbol{V}\boldsymbol{U}^T
+    \]
+    The whole derivation makes use of the fact that $\boldsymbol{U}, \boldsymbol{V}$ are orthonormal multiple times.
+
+    Application: \\
+    The above algorithm finds application in \textbf{tomography under unknown angles} for 3D images. Here, we try to minimise $\|\boldsymbol{R}\boldsymbol{C}- \boldsymbol{B}\|_F^2$ to obtain an accurate estimation of the rotation matrix, $\boldsymbol{R}$. In general, this method can be used to estimate the rotation/reflection matrix, $\boldsymbol{R}$ corresponding to the transformation between 2 sets of points.
+\end{enumerate}
+
+
+ \end{document}
+
+

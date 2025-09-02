@@ -1,0 +1,84 @@
+commit cb97bdb5742ff7b4330ef330f689ca4e81c41cc5
+Author: Gert Wollny <gw.fossdev@gmail.com>
+Date:   Thu Mar 13 00:12:17 2014 +0100
+
+    move the LV peak id a bit further to the end
+
+diff --git a/Study7_Stress/segment0-dcm.set b/Study7_Stress/segment0-dcm.set
+index 297d4df..28aaf2c 100644
+--- a/Study7_Stress/segment0-dcm.set
++++ b/Study7_Stress/segment0-dcm.set
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="UTF-8"?><workset version="2">
+ <description>
+ <RVpeak value="15"/>
+-<LVpeak value="21"/>
++<LVpeak value="26"/>
+ </description>
+ <frame image="data003.dcm" quality="0.0" brightness="0.21573266" contrast="0.92463523">
+ <star x="82.3546" y="137.94582" r="18.869324">
+diff --git a/Study7_Stress/segment0-png.set b/Study7_Stress/segment0-png.set
+index 614d7a0..c255e54 100644
+--- a/Study7_Stress/segment0-png.set
++++ b/Study7_Stress/segment0-png.set
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="UTF-8"?><workset version="2">
+ <description>
+ <RVpeak value="15"/>
+-<LVpeak value="21"/>
++<LVpeak value="26"/>
+ </description>
+ <frame image="data003.png" quality="0.0" brightness="0.21573266" contrast="0.92463523">
+ <star x="82.3546" y="137.94582" r="18.869324">
+diff --git a/Study7_Stress/segment1-dcm.set b/Study7_Stress/segment1-dcm.set
+index 741b104..b2ccbaa 100644
+--- a/Study7_Stress/segment1-dcm.set
++++ b/Study7_Stress/segment1-dcm.set
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="UTF-8"?><workset version="2">
+ <description>
+ <RVpeak value="15"/>
+-<LVpeak value="21"/>
++<LVpeak value="26"/>
+ </description>
+ <frame image="data002.dcm" quality="0.0" brightness="1.0142595" contrast="1.0073041">
+ <star x="82.19189" y="137.76772" r="23.852585">
+diff --git a/Study7_Stress/segment1-png.set b/Study7_Stress/segment1-png.set
+index 3a088e7..f112f71 100644
+--- a/Study7_Stress/segment1-png.set
++++ b/Study7_Stress/segment1-png.set
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="UTF-8"?><workset version="2">
+ <description>
+ <RVpeak value="15"/>
+-<LVpeak value="21"/>
++<LVpeak value="26"/>
+ </description>
+ <frame image="data002.png" quality="0.0" brightness="1.0142595" contrast="1.0073041">
+ <star x="82.19189" y="137.76772" r="23.852585">
+diff --git a/Study7_Stress/segment2-dcm.set b/Study7_Stress/segment2-dcm.set
+index 6107a99..6b1f760 100644
+--- a/Study7_Stress/segment2-dcm.set
++++ b/Study7_Stress/segment2-dcm.set
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="UTF-8"?><workset version="2">
+ <description>
+ <RVpeak value="15"/>
+-<LVpeak value="21"/>
++<LVpeak value="26"/>
+ </description>
+ <frame image="data001.dcm" quality="0.0" brightness="1.0142595" contrast="1.0073041">
+ <star x="82.70208" y="141.8864" r="25.835365">
+diff --git a/Study7_Stress/segment2-png.set b/Study7_Stress/segment2-png.set
+index e542844..0252001 100644
+--- a/Study7_Stress/segment2-png.set
++++ b/Study7_Stress/segment2-png.set
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="UTF-8"?><workset version="2">
+ <description>
+ <RVpeak value="15"/>
+-<LVpeak value="21"/>
++<LVpeak value="26"/>
+ </description>
+ <frame image="data001.png" quality="0.0" brightness="1.0142595" contrast="1.0073041">
+ <star x="82.70208" y="141.8864" r="25.835365">

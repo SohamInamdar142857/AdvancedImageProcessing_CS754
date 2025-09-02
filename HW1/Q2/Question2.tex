@@ -1,0 +1,37 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{floatrow}
+\usepackage[a4paper,bindingoffset=0.2in,left=0.5in,right=0.5in,top=0.5in,bottom=1in, footskip=.25in]{geometry}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\title{CS754 : Assignment 1}
+\date{}
+\begin{document}
+\maketitle
+\section*{Question}
+Consider a $m \times n$ sensing matrix $\boldsymbol{A}$ ($m < n$) with order-$s$ restricted isometry constant (RIC) of $\delta_s$. Let $\mathcal{S}$ be a subset of up to $s$ elements from $\{1,2,...,n\}$. Let $\boldsymbol{A}_{\mathcal{S}}$ be a $m  \times |S|$ sub-matrix of $\boldsymbol{A}$ with columns corresponding to indices in $\mathcal{S}$. Let $\lambda_{max}$ be the maximum of the maximal eigenvalue of any matrix $\boldsymbol{A}^T_{\mathcal{S}} \boldsymbol{A}_{\mathcal{S}}$ (i.e. the maximum is taken across all possible subsets of size up to $s$). Let $\lambda_{min}$ be the minimum of the minimal eigenvalue of any matrix $\boldsymbol{A}^T_{\mathcal{S}} \boldsymbol{A}_{\mathcal{S}}$ (i.e. the minimum is taken across all possible subsets of size up to $s$). Then prove that $\delta_s = \textrm{max}(1-\lambda_{min},\lambda_{max}-1)$.
+\section*{Solution}
+Suppose A is a $m \times n$ matrix with RIC $\delta_s$. We know:
+\begin{equation}
+    (1-\delta_s) \| \theta \|^2 \leq \|A\theta \|^2 \leq (1+\delta_s) \| \theta \|^2
+\end{equation}
+Let S be a subset of up to $s$ elements from $\{1,2,...,n\}$. Let $A_s$ be a $m  \times |S|$ sub-matrix of A with columns corresponding to indices in S and B = $A_s^T A_s$.\\
+Let $\theta_s$ be a $s \times 1$ matrix containing non-zero elements of $\theta$ and let it be the eigenvector of B. Since, $ A \theta  =  A_s \theta_s$ and $\|\theta\|^2 = \| \theta_s \|^2$, we can write eq1 as:
+\begin{equation*}
+\begin{aligned}
+    (1-\delta_s) \| \theta_s \|^2 &\leq \|A_s\theta_s \|^2 \leq (1+\delta_s) \| \theta_s \|^2\\
+    (1-\delta_s) \| \theta_s \|^2 &\leq \theta_s^T A_s^T A_s \theta_s  \leq (1+\delta_s) \| \theta_s \|^2\\
+    (1-\delta_s) \| \theta_s \|^2 &\leq \theta_s^T B \theta_s  \leq (1+\delta_s) \| \theta_s \|^2\\
+    (1-\delta_s) \| \theta_s \|^2 &\leq \theta_s^T \lambda \theta_s  \leq (1+\delta_s) \| \theta_s \|^2\\
+    (1-\delta_s) \| \theta_s \|^2 &\leq \lambda \|\theta_s\|^2  \leq (1+\delta_s) \| \theta_s \|^2\\
+    (1-\delta_s)  &\leq \lambda  \leq (1+\delta_s)\\
+    (1-\delta_s)  &\leq \lambda_{min} < \lambda_{max}  \leq (1+\delta_s)\\
+\end{aligned}    
+\end{equation*}
+This gives us two inequalities: $\delta_s \geq 1-\lambda_{min}$ and $\delta_s \geq \lambda_{max}-1$. Thus, we can conclude that $\delta_s \geq max(1-\lambda_{min},\lambda_{max}-1)$. Since, $\delta_s$ is
+the smallest number satisfying the above conditions, we can conclude that $\delta_s = max(1-\lambda_{min},\lambda_{max}-1)$. \\
+Hence, $\delta_s = max(1-\lambda_{min},\lambda_{max}-1)$
+\end{document} 

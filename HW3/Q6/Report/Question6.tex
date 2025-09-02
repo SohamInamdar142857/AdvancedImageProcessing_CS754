@@ -1,0 +1,110 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{floatrow}
+\usepackage[a4paper,bindingoffset=0.2in,left=0.5in,right=0.5in,top=0.5in,bottom=1in, footskip=0.25in]{geometry}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\title{CS754 : Assignment 3}
+\date{}
+\begin{document}
+\maketitle
+\section*{Question}
+Consider the image `cryoem.png' in the homework folder. It is a 2D slice of a 3D macromolecule in the well-known EMDB database. Generate $N$ Radon projections of this 2D image at angles drawn uniformly at random from $0$ to $360$ degrees. Your job is to implement the nearest neighbor based algorithm for 2D tomographic reconstruction from unknown angles, given these projection vectors. You should test your algorithm for $N \in \{50,100,500,1000,2000,5000,10000\}$. In each case, display the reconstructed image, and compute its RMSE appropriately normalized for rotation. (Note that cryo-EM reconstructions are valid only up to a global rotation, so direct RMSE computation without compensating for the arbitrary rotation is meaningless). You can use the routines \texttt{radon}, \texttt{imrotate} in MATLAB. 
+
+\section*{Solution}
+The RMSE (normalized for rotation) for each N was varying everytime when code ran because of initial theta initialization and flipping of recontstructed image. For lower values of N, it was in the range of about 0.30 and for high values of N, it was close to 0.1 but sometimes going upto 0.3 as well. Hence, we calculated RMSE taking into account flipping as well i.e. we took minimum of all RMSEs calculated with original image as well as its flipped form rotated form 1 to 360 degree. Doing this, RMSE changes only with N and was not changing much evertime the code ran. The reconstructed images and reconstructed rotated or flipped \& rotated images along with their RMSEs (normalized for rotation) are given below:\\
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{N=50.png}
+    \captionof{figure}{Reconstructed image}
+    % \label{f3}
+    \textbf{N=50}
+\end{minipage}
+\begin{minipage}{.5\textwidth}  
+    \centering
+    \includegraphics[width=\linewidth]{N=50r0.3254.png}
+    \captionof{figure}{Reconstructed rotated or flipped \& rotated image}
+    \textbf{RMSE (normalized for rotation) for N=50 is 0.3254}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{N=100.png}
+    \captionof{figure}{Reconstructed image}
+    % \label{f3}
+    \textbf{N=100}
+\end{minipage}
+\begin{minipage}{.5\textwidth}  
+    \centering
+    \includegraphics[width=\linewidth]{N=100r0.2697.png}
+    \captionof{figure}{Reconstructed rotated or flipped \& rotated image}
+    \textbf{RMSE (normalized for rotation) for N=100 is 0.2697}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{N=500.png}
+    \captionof{figure}{Reconstructed image}
+    % \label{f3}
+    \textbf{N=500}
+\end{minipage}
+\begin{minipage}{.5\textwidth}  
+    \centering
+    \includegraphics[width=\linewidth]{N=500r0.1651.png}
+    \captionof{figure}{Reconstructed rotated or flipped \& rotated image}
+    \textbf{RMSE (normalized for rotation) for N=500 is 0.1651}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{N=1000.png}
+    \captionof{figure}{Reconstructed image}
+    % \label{f3}
+    \textbf{N=1000}
+\end{minipage}
+\begin{minipage}{.5\textwidth}  
+    \centering
+    \includegraphics[width=\linewidth]{N=1000r0.1498.png}
+    \captionof{figure}{Reconstructed rotated or flipped \& rotated image}
+    \textbf{RMSE (normalized for rotation) for N=1000 is 0.1498}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{N=2000.png}
+    \captionof{figure}{Reconstructed image}
+    % \label{f3}
+    \textbf{N=2000}
+\end{minipage}
+\begin{minipage}{.5\textwidth}  
+    \centering
+    \includegraphics[width=\linewidth]{N=2000r0.1335.png}
+    \captionof{figure}{Reconstructed rotated or flipped \& rotated image}
+    \textbf{RMSE (normalized for rotation) for N=2000 is 0.1335}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{N=5000.png}
+    \captionof{figure}{Reconstructed image}
+    % \label{f3}
+    \textbf{N=5000}
+\end{minipage}
+\begin{minipage}{.5\textwidth}  
+    \centering
+    \includegraphics[width=\linewidth]{N=5000r0.1280.png}
+    \captionof{figure}{Reconstructed rotated or flipped \& rotated image}
+    \textbf{RMSE (normalized for rotation) for N=5000 is 0.1280}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{N=10000.png}
+    \captionof{figure}{Reconstructed image}
+    % \label{f3}
+    \textbf{N=10000}
+\end{minipage}
+\begin{minipage}{.5\textwidth}  
+    \centering
+    \includegraphics[width=\linewidth]{N=10000r0.0988.png}
+    \captionof{figure}{Reconstructed rotated or flipped \& rotated image}
+    \textbf{RMSE (normalized for rotation) for N=10000 is 0.0988}
+\end{minipage}
+\end{document}

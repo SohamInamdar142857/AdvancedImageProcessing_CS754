@@ -1,0 +1,30 @@
+
+
+
+ \title{CS 754: Assignment 2: Question 5}
+\documentclass[11pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{ulem}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+
+\usepackage[margin=0.5in]{geometry}
+\begin{document}
+\maketitle
+
+
+
+\section*{Problem Statement}
+ Can an iid Gaussian random matrix be used in the video compressed sensing architecture of Hitomi? Why (not)? Can the theory we have studied in class be directly applied to the sensing matrix in this camera? Why (not)? \textsf{[10 points]}
+
+\section*{Solution}
+In the video compressed sensing architecture of Hitomi, we use a binary sensing matrix(takes values either 0 or 1). This is achieved by turning the pixel ON and OFF according to the binary code. If an iid Gaussian random matrix is used, the values in the matrix can be arbitrary real numbers. \\
+In theory, this is favorable for compressed sensing as randomness benefits us. However, arbitrary real values \textbf{cannot be realized in practice} as each pixel can have only two states(ON or OFF). Hence, our existing hardware would not support an iid Gaussian random matrix.
+\end{document}
+
+

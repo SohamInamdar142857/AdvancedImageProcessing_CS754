@@ -1,0 +1,71 @@
+ \title{CS 754: Assignment 4: Question 3}
+\documentclass[11pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{ulem}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+
+\usepackage[margin=0.5in]{geometry}
+\begin{document}
+\maketitle
+
+\newcommand{\X}{\boldsymbol{X}}
+\newcommand{\y}{\boldsymbol{y}}
+\newcommand{\w}{\boldsymbol{w}}
+\newcommand{\nub}{\boldsymbol{\nu}}
+\newcommand{\betab}{\boldsymbol{\beta}}
+\newcommand{\n}[1]{\|#1\|_1}
+\newcommand{\nn}[1]{\|#1\|_2}
+\newcommand{\lam}{\lambda_{N}}
+
+
+\section*{Problem Statement}
+Continuing the previous question, consider the texture images from the homework folder (you may work on just $256 \times 256$ portions or even $128 \times 128$ portions of these images). Set the intensity values at 30\% of the pixels of each image to 0, where the pixel locations in this `masked out' set are drawn uniformly at random. Assuming that you know the sampling operator, your task is to reconstruct the complete image using low rank matrix completion. For this, you consider a patch of size $7 \times 7$ at location $(x,y)$. Collect patches from a $20 \times 20$ neighborhood around $(x,y)$. Assemble all these patches into a matrix. Complete the matrix using the code for your matrix completion algorithm from the previous part. Restore the complete image using a sliding window method. Display the images and the RMSE values in your report.\textsf{[10 points]}
+
+ 
+\section*{Solution}
+128X128 images have been used in both the parts. The execution of the code takes a quite long time, so we have put a threshold on the number of iterations for the SVT algorithm which can be modified in the code. \\
+The results obtained for the sand texture image are as follows:
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.3]{hw4/textture_sand.jpg}
+    \caption{Original Image}
+    \label{fig:cross_val}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[scale=0.5]{hw4/sand.jpg}
+    \caption{Reconstructed Image (128 pixels)}
+    \label{fig:cross_val}
+\end{figure}
+\textbf{RMSE value = 0.10008}
+\newpage
+The results obtained for the brick texture image are as follows:
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.3]{hw4/texture_brick.jpg}
+    \caption{Original Image}
+    \label{fig:cross_val}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.3]{hw4/brick.jpg}
+    \caption{Reconstructed Image (128 pixels)}
+    \label{fig:cross_val}
+\end{figure}
+\textbf{RMSE value = 0.07769}
+
+
+\end{document}
+
+
+
+
+

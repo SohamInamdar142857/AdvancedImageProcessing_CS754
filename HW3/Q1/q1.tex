@@ -1,0 +1,210 @@
+ \title{CS 754: Assignment 3: Question 1}
+\documentclass[11pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{ulem}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+
+\usepackage[margin=0.5in]{geometry}
+\begin{document}
+\maketitle
+
+\newcommand{\X}{\boldsymbol{X}}
+\newcommand{\y}{\boldsymbol{y}}
+\newcommand{\w}{\boldsymbol{w}}
+\newcommand{\nub}{\boldsymbol{\nu}}
+\newcommand{\betab}{\boldsymbol{\beta}}
+\newcommand{\n}[1]{\|#1\|_1}
+\newcommand{\nn}[1]{\|#1\|_2}
+\newcommand{\lam}{\lambda_{N}}
+
+
+\section*{Problem Statement}
+ Download the book `Statistical Learning with Sparsity: The Lasso and Generalizations' from \url{https://web.stanford.edu/~hastie/StatLearnSparsity_files/SLS_corrected_1.4.16.pdf}, which is the website of one of the authors. (The book can be officially downloaded from this online source). Your task is to trace through the steps of the proof of Theorem 11.1(b). This theorem essentially derives error bounds on the minimum of the following objective function: $J(\boldsymbol{\beta}) = \dfrac{1}{2N} \|\boldsymbol{y} - \boldsymbol{X \beta}\|^2 + \lambda_N \|\boldsymbol{\beta}\|_1$ where $\lambda_N$ is a regularization parameter, $\boldsymbol{\beta} \in \mathbb{R}^p$ is the unknown sparse signal, $\boldsymbol{y} = \boldsymbol{X \beta} + \boldsymbol{w}$ is a measurement vector with $N$ values, $\boldsymbol{w}$ is a zero-mean i.i.d. Gaussian noise vector whose each element has standard deviation $\sigma$ and $\boldsymbol{X} \in \mathbb{R}^{N \times p}$ is a sensing matrix whose every column is unit normalized. This particular estimator (i.e. minimizer of $J(\boldsymbol{x})$ for $\boldsymbol{x}$) is called the LASSO in the statistics literature. The theorem derives a statistical bound on $\lambda$ also. Your task is split up in the following manner:
+\section*{Solution}
+\begin{enumerate} [label=(\alph*)]
+    \item In order to define the \textbf{restricted eigenvalue} condition, first we define strong convexity. A function, $f: \mathbb{R}^p \longrightarrow \mathbb{R}$ is strongly convex with parameter $\gamma > 0$ if, $\forall \theta' \in \mathbb{R}^p$:
+    \begin{equation} \label{eq:1}
+        f(\theta')-f(\theta) \geq \nabla f(\theta)^T(\theta' - \theta) + \frac{\gamma}{2} \nn{\theta' - \theta}^2
+    \end{equation}
+    We say that a function $f$ satisfies \textbf{restricted strong convexity} at $\betab^{*}$, if for all $\betab$ in the neighbourhood of $\betab^{*}$, there is a constant $\gamma > 0$ such that:
+    \[
+        \frac{\nub ^T \nabla^2f(\betab) \nub}{\|\nub \|^2_2} \geq \gamma
+    \]
+    for all non-zero vectors $\nu \in \mathcal{C}, \mathcal{C} \subset \mathbb{R}^p$ . This is the \textbf{restricted eigenvalue condition}.
+    \noindent
+    If we take $f(\betab) = \frac{1}{2N} \nn{\y - \X\betab}^2$, the restricted eigenvalue condition becomes:
+    \begin{equation} \label{eq:2}
+       \frac{1}{N} \frac{\nub ^T \X^T \X \nub}{\|\nub \|^2_2} \geq \gamma
+    \end{equation}
+     
+    
+
+    \item $G(\nub)$ is defined in the following manner by \textbf{Equation 11.20} in the book:
+    \begin{equation}
+        G(\nub) = \frac{1}{2N}\nn{\y - \X(\betab^* + \nub)}^2 + \lam \n{(\betab^* + \nub)}
+    \end{equation}
+    For $\hat{\nub}= \hat{\betab} - \betab^*$:
+    \[
+    G(\hat{\nub})= \frac{1}{2N}\nn{\y - \X\hat{\betab}}^2 + \lam \n{\hat{\betab}}
+    \]
+    and 
+    \[
+    G(0) = \frac{1}{2N}\nn{\y - \X\betab^*}^2 + \lam \n{\betab^*}
+    \]
+    Here, $\hat{\betab}$ is the optimal solution and $\betab^*$ is the feasible solution$(\y= \X \betab^* + \w)$. Hence, we can say:
+    \begin{equation}
+        \nn{\y - \X\hat{\betab}}^2 +  \lam \n{\hat{\betab}} \leq \nn{\y - \X\betab^*}^2 + \lam \n{\betab^*}
+    \end{equation}
+    Therefore, we have:
+    \[
+    G(\hat{\nub}) \leq G(0)
+    \]
+    \item 
+    From the above inequality, we have:
+    \[
+        \frac{1}{2N}\nn{\y - \X(\betab^* + \hat{\nub})}^2 + \lam \n{(\betab^* + \hat{\nub})} \leq \frac{1}{2N}\nn{\y - \X\betab^*}^2 + \lam \n{\betab^*}
+    \]
+    Now, we substitute $\y = \X \betab^* + \w$:
+    \[
+        \frac{1}{2N}\nn{\w - \X \hat{\nub}}^2 + \lam \n{(\betab^* + \hat{\nub})} \leq \frac{1}{2N}\nn{\w}^2 + \lam \n{\betab^*}
+    \]
+    Expanding the L-2 norm on the LHS,
+    \[
+    \frac{1}{2N} (\w - \X \hat{\nub})^T(\w - \X \hat{\nub}) + \lam \n{(\betab^* + \hat{\nub})} \leq \frac{1}{2N}\nn{\w}^2 + \lam \n{\betab^*}
+    \]
+    Hence, we obtain:
+    \[
+    \frac{1}{2N} (\nn{\w}^2 - \w^T \X \hat{\nub} - (\X \hat{\nub})^T \w + \nn{\X \hat{\nub}}^2) + \lam \n{(\betab^* + \hat{\nub})} \leq \frac{1}{2N}\nn{\w}^2 + \lam \n{\betab^*}
+    \]
+    Note that the terms, $\w^T \X \hat{\nub}$ and $(\X \hat{\nub})^T \w$ represent the inner product of $\w$ and $\X \hat{\nub}$ and are therefore equal.
+    \[
+    \frac{1}{2N} (\nn{\w}^2 - 2\w^T \X \hat{\nub} + \nn{\X \hat{\nub}}^2) + \lam \n{(\betab^* + \hat{\nub})} \leq \frac{1}{2N}\nn{\w}^2 + \lam \n{\betab^*}
+    \]
+    Rearranging the terms, we obtain:
+    \begin{equation} \label{eq:5}
+    \frac{\nn{\X \hat{\nub}}^2}{2N} \leq \frac{\w^T \X \hat{\nub}}{N} + \lam \Big(\n{\betab^*} - \n{(\betab^* + \hat{\nub})} \Big)
+     \end{equation}
+     This is given as \textbf{Equation 11.21} in the book.
+    \item 
+    We know that the vector $\betab^*$ is sparse and say it is supported on the subset $S=S(\betab^*)$. $S(\betab^*)$ is basically a set of indices of $\betab^*$ which correspond to non-zero elements. Now, we have $\betab^*_{S^c}=0$ and $\n{\betab^*} = \n{\betab^*_{S}}$. So, we can write:
+    \[
+    \n{\betab^* + \hat{\nub}} = \n{\betab^*_{S} + \hat{\nub}_{S}} +\n{\hat{\nub}_{S^c}} \geq \n{\betab^*_{S}} - \n{\hat{\nub}_{S}} +\n{\hat{\nub}_{S^c}}
+    \]
+    Substituting this in equation \ref{eq:5}, we get:
+    \begin{equation} \label{eq:6}
+        \frac{\nn{\X \hat{\nub}}^2}{2N} \leq \frac{\w^T \X \hat{\nub}}{N} + \lam \Big(\n{\hat{\nub}_{S}} -  \n{\hat{\nub}_{S^c}}\Big)
+    \end{equation}
+    For the next step, we need \textbf{H{\"o}lder's Inequality} which states:
+    For any two vectors $\boldsymbol{u}, \boldsymbol{v}$ and $p, q \in [1, \infty]$ which satisfy $\frac{1}{p} + \frac{1}{q} = 1$, we have:
+    \begin{equation*} 
+        \n{<\boldsymbol{u},\boldsymbol{v}>} \leq \|\boldsymbol{u}\|_p \|\boldsymbol{v}\|_q
+    \end{equation*}
+    
+    where $<\boldsymbol{u}, \boldsymbol{v}>$ is the inner product of $\boldsymbol{u}$ and $\boldsymbol{v}$.
+    In equation \ref{eq:6}, we can write:
+    \[
+    \w^T \X \hat{\nub} = (\X^T \w)^T \hat{\nub} = <\X^T \w, \hat{\nub}>
+    \]
+    Now, applying H{\"o}lder's Inequality, using $p= \infty$ and $q=1$(this satisfies the constarint as $1/p \longrightarrow \infty$), we have:
+    \[
+        \n{<\X^T \w, \hat{\nub}>} \leq \|\X^T \w\|_{\infty} \n{\hat{\nub}}
+    \]
+    Now, in equation \ref{eq:6}, since $\w^T \X \hat{\nub}$ is the upper bound on a positive quantity, we can say that it will be positive, hence we can say:
+    \[
+        \n{<\X^T \w, \hat{\nub}>} =  \w^T \X \hat{\nub} \leq \|\X^T \w\|_{\infty} \n{\hat{\nub}}
+    \]
+    Using this inequality in equation \ref{eq:6}, we finally obtain:
+    \begin{equation} \label{eq:7}
+        \frac{\nn{\X \hat{\nub}}^2}{2N} \leq \frac{\|\X^T \w\|_{\infty} \n{\hat{\nub}}}{N} + \lam \Big(\n{\hat{\nub}_{S}} -  \n{\hat{\nub}_{S^c}}\Big)
+    \end{equation}
+    This is given as \textbf{Equation 11.22} in the book.
+
+    \item 
+    For this part of the proof, we make the following assumption:
+    \[
+    \frac{\|\X^T \w\|_{\infty}}{N} \leq \frac{\lam}{2}
+    \]
+    Substituting this in equation \ref{eq:7}, we obtain:
+    \[
+    \frac{\nn{\X \hat{\nub}}^2}{2N} \leq \frac{\lam}{2}\n{\hat{\nub}} + \lam \Big(\n{\hat{\nub}_{S}} -  \n{\hat{\nub}_{S^c}}\Big)
+    \]
+    In the above equation, we substitute: $\n{\hat{\nub}} = \n{\hat{\nub}_{S}} + \n{\hat{\nub}_{S^c}}$ and get:
+    \[
+    \frac{\nn{\X \hat{\nub}}^2}{2N} \leq \frac{\lam}{2}\Big( \n{\hat{\nub}_{S}} + \n{\hat{\nub}_{S^c}} \Big) + \lam \Big(\n{\hat{\nub}_{S}} -  \n{\hat{\nub}_{S^c}}\Big)
+    \]
+    which implies,
+    \[
+    \frac{\nn{\X \hat{\nub}}^2}{2N} \leq \Big(\frac{3\lam}{2} \n{\hat{\nub}_{S}} - \frac{\lam}{2}\n{\hat{\nub}_{S^c}}\Big)
+    \]
+    Since, $\Big(\frac{\lam}{2}\n{\hat{\nub}_{S^c}}\Big) \geq 0$, we have:
+    \begin{equation} \label{eq:8}
+        \frac{\nn{\X \hat{\nub}}^2}{2N} \leq \Big(\frac{3\lam}{2} \n{\hat{\nub}_{S}}\Big)
+    \end{equation}
+    For the vector $\hat{\nub}$, we have:
+    \[
+    \n{\hat{\nub}_{S}} \leq \n{\hat{\nub}} \leq \sqrt{k} \nn{\hat{\nub}}
+    \]
+    where $k$ is the dimension of vector $\hat{\nub}$. \\
+    \noindent
+    Using this inequality in equation \ref{eq:8}, we obtain:
+    \begin{equation} \label{eq:9}
+        \frac{\nn{\X \hat{\nub}}^2}{2N} \leq \Big(\frac{3\lam}{2} \sqrt{k} \nn{\hat{\nub}}\Big)
+    \end{equation}
+    This is given as \textbf{Equation 11.23} in the book.
+    
+    \item 
+    \textbf{Lemma 11.1} in the book states that, if $\lam \geq \Big(\frac{2\|\X^T \w\|_{\infty}}{N}\Big)$, then the error vector $\hat{\nub} = \hat{\betab} - \betab^*$ associated with any solution $\hat{\betab}$ belongs to the cone set $\mathcal{C}(S; 3)$. \\
+    \noindent For any vector $\nub \in \mathbb{R}^p$ and set $S$, we define $\mathcal{C}(S; \alpha)$ in the following manner:
+    \[
+    \mathcal{C}(S; \alpha) = \{\nub \in \mathbb{R}^p: \n{\nub_{S^c}} \leq \alpha\n{\nub_{S}}\}
+    \]
+    From equation \ref{eq:9}, we have:
+    \[
+        \frac{\nn{\X \hat{\nub}}^2}{2N} \leq \Big(\frac{3\lam}{2} \sqrt{k} \nn{\hat{\nub}}\Big)
+    \]
+    Also, since our loss function obeys the \textbf{restricted eigenvalue} property with parameter $\gamma$:
+    \[
+         \frac{1}{N} \frac{\nn{\X \hat{\nub}}^2}{\|\nub \|^2_2} \geq \gamma
+    \]
+    Therefore, we have:
+    \[
+        \frac{\gamma \nn{\hat{\nub}}^2}{2} \leq \frac{\nn{\X \hat{\nub}}^2}{2N} \leq \Big(\frac{3\lam}{2} \sqrt{k} \nn{\hat{\nub}}\Big)
+    \]
+    Rearranging the terms, we get:
+    \[
+        \nn{\hat{\nub}} \leq \frac{3\lam}{\gamma}\sqrt{k}
+    \]
+    After a few manipulations, this becomes:
+    \begin{equation} \label{eq:10}
+        \nn{\hat{\betab}-\betab^*} \leq \frac{3}{\gamma} \sqrt{\frac{k}{N}} \sqrt{N} \lam
+    \end{equation}
+    Thus, we get a bound on the error between the optimal solution and the feasible solution which is given by \textbf{Equation 11.14b} in the book.
+
+    \item The bound $\lam \geq \Big(2 \frac{\|\X^T \w\|_{\infty}}{N} \Big)$ is used in part e) of the proof, where we need to prove:
+    \[
+        \frac{\nn{\X \hat{\nub}}^2}{2N} \leq \Big(\frac{3\lam}{2} \sqrt{k} \nn{\hat{\nub}}\Big)
+    \]
+    Also, the bound is a necessary condition for Lemma 11.1 which has been used to prove part f).
+
+    \item 
+    Our proof requires the error function to obey restricted eigenvalue property which is a consequence of restricted convexity. Our error function does not obey strong convexity(meaning over the entire set $\mathbb{R}^p$) as the matrix $\X^T \X $ is not a full-rank matrix and hence, has at least one eigenvalue equal to 0, hence we relax the notion of strong convexity over a subset $\mathcal{C} \subset \mathbb{R}^p$. We apply the restricted eigenvalue property over the cone constraint $\mathcal{C}(S; 3)$ in our proof.
+
+    \item 
+    One advantage of this theorem is that it gives us an error bound that is $\mathcal{O}(\sigma \sqrt{ log p})$, which is \textbf{tighter} than that given by Theorem 3 which is $\mathcal{O}(\sigma \sqrt{N})$. Also, the error bound given by this Theorem takes into account the interaction between the noise vector $\w$, and the matrix $\X$. However, the bound given by Theorem 3 does not do so and depends only on the magnitude of the noise vector.\\
+    Theorem 3 also has an advantage as it provides the bound for a general noise distribution, but this theorem provides a bound for the case of Gaussian noise and would have to be appropriately modified for other noise distributions. Also, the bound given by this Theorem is \textbf{probabilistic} in nature whereas that of Theorem 3 is \textbf{deterministic}. Additionally, Theorem 3 does not require the vector $\betab^*$ to be k-sparse and works well for other signals. However, this Theorem requires $\betab^*$ to be k-sparse.
+
+    \item The common thread between the LASSO and the Dantzig Selector is that in case of \textbf{Gaussian noise} the error bound is probabilistic in nature and is $\mathcal{O}(\sigma \sqrt{ log p})$. Also, both of them account for the interaction between the noise vector, $\w$ and the matrix $\X$.    
+
+   
+    
+   
+\end{enumerate}
+ \end{document}
+
+

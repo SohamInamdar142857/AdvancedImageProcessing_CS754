@@ -1,0 +1,42 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{floatrow}
+\usepackage[a4paper,bindingoffset=0.2in,left=0.5in,right=0.5in,top=0.5in,bottom=1in, footskip=.25in]{geometry}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\title{CS754 : Assignment 1}
+\date{}
+\begin{document}
+\maketitle
+\section*{Question}
+Consider a $m \times n$ sensing matrix $\boldsymbol{A}$ ($m < n$)  with mutual coherence $\mu$ and order-$s$ restricted isometry constant (RIC) of $\delta_s$. Prove that $\delta_s \leq \mu(s-1)$.
+\section*{Solution}
+Suppose A is a normalised $m \times n$ matrix with mutual coherence $\mu$ and RIC $\delta_s$. We know:
+\begin{equation}
+    (1-\delta_s) \| \theta \|^2 \leq \|A\theta \|^2 \leq (1+\delta_s) \| \theta \|^2
+\end{equation}
+Let $A_s$  be a matrix formed by columns of A corresponding to non-zero entries in $\theta$ and B = $A_s^T A_s$ therefore, mutual coherence $\mu$ = $max_{i \neq j} |B_{ij}|$. Now, according to Gershgorin's Disc/Circle Theorem, for B the Gershgorin discs are centered at the diagonal entries
+$B_{ii}$ with radius $R_i = \sum_{i \neq j} |B_{ij}|$. Therfore, eigenvalues $\lambda_i$ of B satisfy $|B_{ii}-\lambda_i| \leq R_i$.\\
+Now, by definition of $\mu$ and $R_i$, $R_i \leq \mu (s-1)$. Also, $B_{ii} = 1$ since A is normalised. Hence, $|1-\lambda_i| \leq \mu(s-1)$ or $1-\mu(s-1) \leq \lambda_i \leq 1+\mu(s-1)$. \hfill (2)\\
+Let $\theta_s$ be a $s \times 1$ matrix containing non-zero elements of $\theta$ and let it be the eigenvector of B. Since, $ A \theta  =  A_s \theta_s$ and $\|\theta\|^2 = \| \theta_s \|^2$, we can write eq1 as:
+\begin{equation*}
+\begin{aligned}
+    (1-\delta_s) \| \theta_s \|^2 &\leq \|A_s\theta_s \|^2 \leq (1+\delta_s) \| \theta_s \|^2\\
+    (1-\delta_s) \| \theta_s \|^2 &\leq \theta_s^T A_s^T A_s \theta_s  \leq (1+\delta_s) \| \theta_s \|^2\\
+    (1-\delta_s) \| \theta_s \|^2 &\leq \theta_s^T B \theta_s  \leq (1+\delta_s) \| \theta_s \|^2\\
+    (1-\delta_s) \| \theta_s \|^2 &\leq \theta_s^T \lambda \theta_s  \leq (1+\delta_s) \| \theta_s \|^2\\
+    (1-\delta_s) \| \theta_s \|^2 &\leq \lambda \|\theta_s\|^2  \leq (1+\delta_s) \| \theta_s \|^2\\
+    (1-\delta_s)  &\leq \lambda  \leq (1+\delta_s)\\
+\end{aligned}    
+\end{equation*}
+Since, $\delta_s$ is the smallest number satisfing above equations, $1-\delta_s$ is supremum of all lower bounds of $\lambda$. Hence, using eq2,
+\begin{equation*}
+    \begin{aligned}
+        1-\delta_s &\geq 1-\mu(s-1)\\
+        \delta_s &\leq \mu(s-1)
+    \end{aligned}
+\end{equation*}
+\end{document}

@@ -1,0 +1,241 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{floatrow}
+\usepackage[a4paper,bindingoffset=0.2in,left=0.5in,right=0.5in,top=0.5in,bottom=1in, footskip=0.25in]{geometry}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\title{CS754 : Assignment 3}
+\date{}
+\begin{document}
+\maketitle
+\section*{Question}
+In class, we studied a video compressive sensing architecture from the paper `Video from a single exposure coded snapshot' published in ICCV 2011 (See \url{http://www.cs.columbia.edu/CAVE/projects/single_shot_video/}). Such a video camera acquires a `coded snapshot' $E_u$ in a single exposure time interval $u$. This coded snapshot is the superposition of the form $E_u = \sum_{t=1}^T C_t \cdot F_t$ where $F_t$ is the image of the scene at instant $t$ within the interval $u$ and $C_t$ is a randomly generated binary code at that time instant, which modulates $F_t$. Note that $E_u$, $F_t$ and $C_t$ are all 2D arrays. Also, the binary code generation as well as the final summation all occur within the hardware of the camera. Your task here is as follows:
+\begin{enumerate}
+\item Read the `cars' video in the homework folder in MATLAB using the `mmread' function which has been provided in the homework folder and convert it to grayscale. Extract the first $T = 3$ frames of the video. You may use the following code snippet: \\
+\texttt{A = mmread('cars.avi');
+T = 3;\\
+for i=1:T,  X(:,:,i) = double(rgb2gray(A.frames(i).cdata)); end;
+[H,W,T] = size(X);
+}
+\item Generate a $H \times W \times T$ random code pattern whose elements lie in $\{0,1\}$. Compute a coded snapshot using the formula mentioned and add zero mean Gaussian random noise of standard deviation 2 to it. Display the coded snapshot in your report.
+\item Given the coded snapshot and assuming full knowledge of $C_t$ for all $t$ from 1 to $T$, your task is to estimate the original video sequence $F_t$. For this you should rewrite the aforementioned equation in the form $\boldsymbol{Ax} = \boldsymbol{b}$ where $\boldsymbol{x}$ is an unknown vector (vectorized form of the video sequence). Mention clearly what $\boldsymbol{A}$ and $\boldsymbol{b}$ are, in your report.
+\item You should perform the reconstruction using the ISTA algorithm or the OMP algorithm (the original paper used OMP). You can re-use your own code from a previous assignment. For computational efficiency, we will do this reconstruction patchwise. Write an equation of the form $\boldsymbol{Ax} = \boldsymbol{b}$ where $\boldsymbol{x}$ represents the $i$th patch from the video and having size (say) $8 \times 8 \times T$ and mention in your report what $\boldsymbol{A}$ and $\boldsymbol{b}$ stand for. For perform the reconstruction, assume that each $8 \times 8$ slice in the patch is sparse or compressible in the 2D-DCT basis. 
+\item Repeat the reconstruction for all overlapping patches and average across the overlapping pixels to yield the final reconstruction. Display the reconstruction and mention the relative mean squared error between reconstructed and original data, in your report as well as in the code. 
+\item Repeat this exercise for $T = 5, T = 7$ and mention the mention the relative mean squared error between reconstructed and original data again.
+\item \textbf{Note: To save time, extract a portion of about $120 \times 240$ around the lowermost car in the cars video and work entirely with it. In fact, you can show all your results just on this part. Some sample results are included in the homework folder.}
+\item Repeat the experiment with any consecutive 5 frames of the `flame' video from the homework folder.
+\end{enumerate}
+\section*{Solution}
+\subsection*{2.}
+The coded snapshot for T=3 with a gaussian noise of standard deviation 2 is given below:
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale = 0.6]{coded_snapshot.png}\\
+    % \caption{Image without Global Equalsation on training and testing data}
+    % \label{f4}
+    \textbf{Coded Snapshot for T=3}
+\end{figure}
+\subsection*{3.}
+Given,  $E_u = \sum_{t=1}^T C_t \cdot F_t$. We can view this equation in terms of our standard compressed sensing equation $\boldsymbol{y}=\boldsymbol{\phi f}$ where -
+\begin{itemize}
+    \item \textbf{y} is a vectorized form of the snapshot image \textbf{$E_u$} of \textbf{$H \times W$} pixels for non-noisy case. With noise, \textbf{y} would be vectorized form of the snapshot image \textbf{$E_u$} + Gaussian noise of standard deviation 2.
+    \item \textbf{f} is a vectorized form of the underlying video with T sub-frames and each sub-frame having \textbf{$H \times W$} pixels, hence f has \textbf{$H \times W \times T$} pixels in total.
+    \item \textbf{$\phi$} is a matrix of size $\mathbf{HW} \times \mathbf{HWT}$ containing values from the binary code \textbf{C}.
+    \begin{align*}
+        \boldsymbol{\phi} = (diag(C_1)|diag(C_2)|...|diag(C_t)) 
+    \end{align*}
+\end{itemize}
+    \noindent $Diag(C_t)$ represents a $\mathbf{HW} \times \mathbf{HW}$ diagonal matrix. The diagonal contains elements from the mask $C_t$.
+    Now in $\boldsymbol{Ax} = \boldsymbol{b}$, it is given that $\boldsymbol{x}$ is vectorised form of video sequence, therefore, it is $\boldsymbol{f}$ of our case. Hence, $\boldsymbol{A}=\boldsymbol{\phi}$ and $\boldsymbol{b}=\boldsymbol{y}$. We can solve this equation by sparsifying $\boldsymbol{x}$ as given in below part for ith patch.
+
+\subsection*{4.}
+\begin{itemize}
+    \item We have used OMP algorithm to reconstruct the final image with overlapping patches of size $8 \times 8$.
+    \item Coded-snapshot equation for ith patch is $E_{ui} = \sum_{t=1}^T C_{ti} \cdot F_{ti}$ + noise where $E_{ui}$ is ith patch of $E_{u}$, $C_{ti}$ is ith patch of $C_t$ and $F_{ti}$ is ith patch of frame $F_t$.
+    \item Similar to the previous part, it can be written in the form $\boldsymbol{Ax} = \boldsymbol{b}$, where \textbf{b} is vectorized form of the snapshot image \textbf{$E_{ui}$} of size $8 \times 8$ and \textbf{x} is vectorised form of ith patch of underlying video with T subframes where each subframe is of size $8 \times 8$, therefore total $8 \times 8 \times T$ pixels.
+    \item $\boldsymbol{A}$ is formed by ith patch of binary code \textbf{C} i.e. $\boldsymbol{A} = (diag(C_{1i})|diag(C_{2i})|...|diag(C_{ti}))$ with $Diag(C_{ti})$ representing a $\mathbf{64} \times \mathbf{64}$ diagonal matrix.
+    \item The diagonal contains elements from the mask $C_{ti}$. For reconstruction, $F_{i}$ is sparse in 3D DCT basis and each $F_{ti}$ is a 8 × 8 slice which is sparse or compressible in the 2D-DCT basis.
+    \item Let $\boldsymbol{U}$ be 2D DCT basis of size $64 \times 64$. Now, we can write $\boldsymbol{Ax}$ as $\boldsymbol{A^* x^*}$ where $\boldsymbol{x^*}$ is sparse and $\boldsymbol{A^*} = (diag(C_{1i})\boldsymbol{U}|diag(C_{2i})\boldsymbol{U}|...|diag(C_{ti})\boldsymbol{U})$. This is because $\boldsymbol{U}$*(first 64 elements of $\boldsymbol{x^*}$) is first 64 elements of $\boldsymbol{x}$ since first 64 elements correspond to a single frame in the underlying video which is sparse in 2D DCT. This is true for other sets of 64 elements in $\boldsymbol{x}$ as well.
+\end{itemize}
+\subsection*{5.}
+\textbf{For T=3}\\
+The immediate reconstruction for each frame was blank which upon displaying minimum value in the image as black and the maximum value as white gives the correct result. Blank reconstruction for each frame is given in Images folder. Here, we have shown one sample blank reconstruction. For T=3, obtained RMSE is 0.1143. The reconstruction for each frame is given below:\\
+\begin{minipage}{.5\textwidth}  
+    \centering
+    \includegraphics[width=\linewidth]{Images/Cars/T=3/T1.png}
+    % \captionof{figure}{stream.png}
+    % \label{f}
+    \textbf{Blank immediate reconstruction}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Cars/T=3/T1d.png}
+    % \captionof{figure}{barbara256png}
+    % \label{f3}
+    \textbf{Reconstruction of frame t=1}
+\end{minipage}
+\begin{minipage}{.5\textwidth}  
+    \centering
+    \includegraphics[width=\linewidth]{Images/Cars/T=3/T2d.png}
+    % \captionof{figure}{stream.png}
+    % \label{f}
+    \textbf{Reconstruction of frame t=2}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Cars/T=3/T3d.png}
+    % \captionof{figure}{barbara256png}
+    % \label{f3}
+    \textbf{Reconstruction of frame t=3}
+\end{minipage}
+\subsection*{6.}
+For T=5, RMSE is 0.1510 and for T=7, RMSE is 0.1941. The reconstructed images are:\\
+\textbf{For T=5}\\
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Cars/T=5/T1.png}
+    % \captionof{figure}{barbara256png}
+    % \label{f3}
+    \textbf{Sample blank reconstruction}
+\end{minipage}
+\begin{minipage}{.5\textwidth}  
+    \centering
+    \includegraphics[width=\linewidth]{Images/Cars/T=5/T1d.png}
+    % \captionof{figure}{stream.png}
+    % \label{f}
+    \textbf{Reconstruction of frame t=1}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Cars/T=5/T2d.png}
+    % \captionof{figure}{barbara256png}
+    % \label{f3}
+    \textbf{Reconstruction of frame t=2}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Cars/T=5/T3d.png}
+    % \captionof{figure}{barbara256png}
+    % \label{f3}
+    \textbf{Reconstruction of frame t=3}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Cars/T=5/T4d.png}
+    % \captionof{figure}{barbara256png}
+    % \label{f3}
+    \textbf{Reconstruction of frame t=4}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Cars/T=5/T5d.png}
+    % \captionof{figure}{barbara256png}
+    % \label{f3}
+    \textbf{Reconstruction of frame t=5}
+\end{minipage}
+\textbf{For T=7}\\
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Cars/T=7/T1.png}
+    % \captionof{figure}{barbara256png}
+    % \label{f3}
+    \textbf{Sample blank reconstruction}
+\end{minipage}
+\begin{minipage}{.5\textwidth}  
+    \centering
+    \includegraphics[width=\linewidth]{Images/Cars/T=7/T1d.png}
+    % \captionof{figure}{stream.png}
+    % \label{f}
+    \textbf{Reconstruction of frame t=1}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Cars/T=7/T2d.png}
+    % \captionof{figure}{barbara256png}
+    % \label{f3}
+    \textbf{Reconstruction of frame t=2}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Cars/T=7/T3d.png}
+    % \captionof{figure}{barbara256png}
+    % \label{f3}
+    \textbf{Reconstruction of frame t=3}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Cars/T=7/T4d.png}
+    % \captionof{figure}{barbara256png}
+    % \label{f3}
+    \textbf{Reconstruction of frame t=4}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Cars/T=7/T5d.png}
+    % \captionof{figure}{barbara256png}
+    % \label{f3}
+    \textbf{Reconstruction of frame t=5}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Cars/T=7/T6d.png}
+    % \captionof{figure}{barbara256png}
+    % \label{f3}
+    \textbf{Reconstruction of frame t=6}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Cars/T=7/T7d.png}
+    % \captionof{figure}{barbara256png}
+    % \label{f3}
+    \textbf{Reconstruction of frame t=7}
+\end{minipage}
+\subsection*{8.}
+We have chosen first 5 consecutive frames of 'flame' video. RMSE obtained is 0.0324.\\
+\textbf{For T=5}\\
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Flame/T1.png}
+    % \captionof{figure}{barbara256png}
+    % \label{f3}
+    \textbf{Sample blank reconstruction}
+\end{minipage}
+\begin{minipage}{.5\textwidth}  
+    \centering
+    \includegraphics[width=\linewidth]{Images/Flame/T1d.png}
+    % \captionof{figure}{stream.png}
+    % \label{f}
+    \textbf{Reconstruction of frame t=1}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Flame/T2d.png}
+    % \captionof{figure}{barbara256png}
+    % \label{f3}
+    \textbf{Reconstruction of frame t=2}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Flame/T3d.png}
+    % \captionof{figure}{barbara256png}
+    % \label{f3}
+    \textbf{Reconstruction of frame t=3}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Flame/T4d.png}
+    % \captionof{figure}{barbara256png}
+    % \label{f3}
+    \textbf{Reconstruction of frame t=4}
+\end{minipage}
+\begin{minipage}{.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Images/Flame/T5d.png}
+    % \captionof{figure}{barbara256png}
+    % \label{f3}
+    \textbf{Reconstruction of frame t=5}
+\end{minipage}
+\end{document}

@@ -1,0 +1,75 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{floatrow}
+\usepackage[a4paper,bindingoffset=0.2in,left=0.5in,right=0.5in,top=0.5in,bottom=1in, footskip=0.25in]{geometry}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\title{CS754 : Assignment 4}
+\date{}
+\begin{document}
+\maketitle
+\section*{Question}
+Perform a google search to find out a paper that proposes any other algorithm for low rank matrix completion or low rank matrix recovery from compressive measurements, apart from singular value thresholding. Mention the venue, title and author list of the paper. Write down which cost function the algorithm seeks to minimize, with all terms carefully defined. What are the advantages and disadvantages of this algorithm compared to singular value thresholding?
+\section*{Solution}
+\section*{Chosen Paper Details}
+The chosen paper details are:
+\begin{enumerate}
+    \item \textbf{Venue:} Applied and Computational Harmonic Analysis
+    \item \textbf{Title:} Low rank matrix completion by alternating steepest descent methods
+    \item \textbf{Author:} Jared Tanner and Ke Wei
+\end{enumerate}
+
+\section*{Cost Function and Algorithm}
+\subsection*{Cost Function}
+The paper discusses alternating Steepest Descent alogorithm for low rank matrix completion. Let $Z^0$ $\in$ $R^{m \times n}$ be the underlying matrix to be reconstructed, $\Omega$ be a subset of indices for the known entries, and $P_{\Omega}$ is the associated sampling operator which acquires only the entries indexed by $\Omega$. Since, $min_{Z \in R^{m \times n}} rank(Z)$, subject to $P_{\Omega}(Z) = P_{\Omega}(Z_0)$ is NP-hard, the paper follows a different approach. To circumvent the high computational cost of an SVD, other algorithms explicitly remain on the manifold of rank r matrices by using the factorization Z = XY where X $\in$ $R^{m \times r}$ and Y $\in$ $R^{r \times n}$. Based on this simple factorization model, rather than solving that NP-hard problem, we can use the following non-convex problem cost function:
+\begin{align*}
+    min_{X,Y} f(X,Y) \text{ where } f(X,Y) = \frac{1}{2}\|P_{\Omega}(Z^0) - P_{\Omega}(XY)\|_F^2 \tag*{($\|.\|_F$ is Frobernius norm)}
+\end{align*}
+
+\subsection*{Algorithm}
+The alternating steepest descent method (ASD) applies steepest gradient descent to $f(X, Y)$ alternatively with respect to $X$ and $Y$. If $f(X, Y)$ is written as $f_Y(X)$ when $Y$ is held constant and $f_X(Y)$ when $X$ is held constant, the directions of gradient ascent are:
+\begin{align*}
+    \nabla f_Y(X) = -(P_\Omega(Z_0) - P_\Omega(XY))Y^T \text{ and } \nabla f_X(Y) = -X^T(P_\Omega(Z_0) - P_\Omega(XY)),
+\end{align*}
+where $X^T$ and $Y^T$ are X-transpose and Y-transpose.\\
+\noindent The steepest descent step sizes along the gradient descent directions can be computed explicitly. Let $t_x$, $t_y$ be the steepest descent step sizes for descent directions $-\nabla f_Y(X)$ and $-\nabla f_X(Y)$, then
+\begin{align*}
+    t_x=\frac{\|\nabla f_Y(X)\|^2_F}{\|P_\Omega(\nabla f_Y(X)Y)\|^2_F} \text{ and } t_y=\frac{\|\nabla f_X(Y)\|^2_F}{\|P_\Omega(\nabla f_X(Y)X)\|^2_F}
+\end{align*}
+This is with respect to a Lemma defined in the paper.\\
+The algorithm is:
+\begin{itemize}
+    \item \textbf{Input} $P_\Omega(Z^0)$, $X_0 \in R^{m \times r}$, $Y_0 \in R^{r \times n}$
+    \item \textbf{Repeat}
+    \begin{enumerate}
+        \item $\nabla f_{Y_i}(X_i) = -(P_\Omega(Z^0) - P_\Omega(X_i Y_i)) Y_i^T$
+        \item $X_{i+1} = X_i - t_{x_i} \nabla f_{Y_i}(X_i)$, $t_{x_i} = \frac{\|\nabla f_{Y_i}(X_i)\|^2_F}{\|P_\Omega(\nabla f_{Y_i}(X_i)Y_i)\|^2_F}$
+        \item $\nabla f_{X_{i+1}}(Y_i) = -X_{i+1}^T(P_\Omega(Z^0) - P_\Omega(X_{i+1}Y_i))$
+        \item $Y_{i+1} = Y_i - t_{y_i} \nabla f_{X_{i+1}}(Y_i)$, $t_{y_i} = \frac{\|\nabla f_{X_{i+1}}(Y_i)\|^2_F}{\|P_\Omega(\nabla f_{X_{i+1}}(Y_i)X_{i+1})\|^2_F}$
+    \end{enumerate}
+    \item \textbf{Until} termination criteria is reached
+\end{itemize}
+\section*{Advantages and Disadvantages}
+\textbf{Advantages of Alternating Steepest Descent (ASD) over Singular Value Thresholding (SVT):}
+\begin{enumerate}
+    \item \textbf{Flexibility in Objective Functions}: ASD can be adapted to various objective functions and constraints, offering more flexibility in problem formulation compared to SVT, which is primarily designed for low-rank matrix recovery.
+    \item \textbf{Potential for Faster Convergence}: In certain scenarios, ASD may converge faster than SVT, especially for non-convex optimization problems or when dealing with specific problem structures where alternating optimization performs well.
+    \item \textbf{No Explicit SVD Computation}: ASD does not require an explicit singular value decomposition (SVD) computation at each iteration, potentially reducing computational cost, especially for large matrices, compared to SVT.
+    \item \textbf{Parallelization}: The alternating nature of ASD allows for potential parallelization of computations, leading to faster convergence on parallel computing architectures compared to SVT, which may not be as easily parallelizable due to the sequential nature of SVD computations.
+    \item \textbf{Iteration Complexity}: Less iteration Complexity (O(log($\frac{1}{\epsilon}$))) than SVT (O($\frac{1}{\sqrt{\epsilon}}$)).
+\end{enumerate}
+
+\textbf{Disadvantages of Alternating Steepest Descent (ASD) compared to Singular Value Thresholding (SVT):}
+\begin{enumerate}
+    \item \textbf{Lack of Global Convergence Guarantees}: ASD may only converge to a local minimum of the objective function, whereas SVT can globally converge to the optimal solution of the convex optimization problem associated with matrix completion under certain conditions.
+    \item \textbf{Sensitivity to Initialization}: ASD's performance can depend heavily on the choice of initial values for $X$ and $Y$, and poor initialization may lead to suboptimal solutions, whereas SVT does not suffer from this issue as much due to its more structured approach.
+    \item \textbf{Tuning Parameters}: ASD often involves tuning parameters such as step sizes $t_x$ and $t_y$, which can require manual adjustment and may affect convergence behavior, whereas SVT typically requires fewer tuning parameters, making it easier to use in practice.
+    \item \textbf{Convergence Rate Dependency on Problem Structure}: The convergence rate of ASD may vary depending on the specific problem structure and characteristics, which can make it challenging to predict or optimize convergence performance in advance.
+
+\end{enumerate}
+
+
+\end{document}

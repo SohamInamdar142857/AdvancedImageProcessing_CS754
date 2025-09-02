@@ -1,0 +1,70 @@
+ \title{CS 754: Assignment 4: Question 2}
+\documentclass[11pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{ulem}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+
+\usepackage[margin=0.5in]{geometry}
+\begin{document}
+\maketitle
+
+\newcommand{\X}{\boldsymbol{X}}
+\newcommand{\y}{\boldsymbol{y}}
+\newcommand{\w}{\boldsymbol{w}}
+\newcommand{\nub}{\boldsymbol{\nu}}
+\newcommand{\betab}{\boldsymbol{\beta}}
+\newcommand{\n}[1]{\|#1\|_1}
+\newcommand{\nn}[1]{\|#1\|_2}
+\newcommand{\lam}{\lambda_{N}}
+
+
+\section*{Problem Statement}
+Create a random matrix $\boldsymbol{X}$ of size $200 \times 200$ with rank $r \in \{1,2,3,5,10,15,20,25,50\}$ using SVD (figure out how to do this yourself!). Next nullify all entries of $\boldsymbol{X}$ except those in a sampled set $\Omega$ of size $m = fn^2$ where $f \in \{0.05,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8\}$ and then add zero-mean Gaussian noise noise of standard deviation $\sigma = 0.02 \times \sum_{i,j} |X_{ij}|/n^2$ where $n = 200$. This creates a noisy and incomplete matrix $\boldsymbol{M}$. Implement the SVT algorithm for estimating $\boldsymbol{X}$ from $\boldsymbol{M}, \Omega$ by minimizing $\|\boldsymbol{M}-P_{\Omega}\boldsymbol{X}\|^2_F + \lambda \|\boldsymbol{X}\|_{*}$. In each case, you may choose $\lambda$ by cross-validation (see previous question) or any other principled method. For every combination of $r,m$, determine the RMSE given by $\|\boldsymbol{X}-\boldsymbol{\hat{X}}\|_F/\|\boldsymbol{X}\|_F$. Plot an image in your report with $r$ on the X axis and $m$ on the Y axis, and the value of the corresponding RMSE at every cell of the form $(r,m)$ suitably color coded with a colorbar that mentions the color convention (use MATLAB functions \texttt{imagesec} and \texttt{colorbar}). Comment on the trends observed in the chart. \textsf{[15 for SVT + 5 for proper choice of $\lambda$ + 5 for matrix plot + 5 for comments on the trends = 30 points]} 
+ 
+\section*{Solution}
+We have used cross-validation to find the optimal value of $\lambda$. The set, $\Lambda$ used by us was:
+\[
+\Lambda=[10, 100, 1000, 5000, 10000, 50000, 100000]
+\]
+The optimal value of $\lambda$ obtained using cross-validation is \textbf{5000}. The following plot depicts the variation of validation error with $\lambda$:
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.3]{cross_valid.jpg}
+    \caption{Cross-Validation vs $\lambda$}
+    \label{fig:cross_val}
+\end{figure}
+
+The value of $\delta$ used is 1. The plots depicting the variation of RMSE with $r$ and $m$ are as shown below:
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{rmse_plot.jpg}
+    \caption{Grayscale plot of RMSE vs $r$ and $m$}
+    \label{fig:colorplot}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.5]{rmse_color.jpg}
+    \caption{Color plot of RMSE vs $r$ and $m$}
+    \label{fig:colorplot}
+\end{figure}
+
+\subsection*{Trends observed in the RMSE plot}
+\begin{enumerate}
+    \item It can be observed that the RMSE values \textbf{decrease} with an increase in $m$. This seems highly intuitive as an increase in the number of measurements is expected to yield a better performance and hence, lower error.
+    \item The RMSE values \textbf{increase} with an increase in the rank of the matrix, $r$. For an $n \times n$ matrix with rank $r$:
+    \[
+    DOF = 2nr-r^2
+    \]
+    It is quite obvious that for $r<n$, the degrees of freedom of the matrix increase with an increase in $r$. So, the number of values required to be estimated increases as $r$ increases. Therefore, we get higher values of RMSE as $r$ increases.
+\end{enumerate}
+\end{document}
+
+
+

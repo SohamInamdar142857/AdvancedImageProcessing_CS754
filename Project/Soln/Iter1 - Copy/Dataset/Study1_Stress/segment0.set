@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workset>
+  <description>
+    <RVpeak value="-1"/>
+    <LVpeak value="-1"/>
+    <PreferedRef value="-1"/>
+  </description>
+  <frame image="data001.png"/>
+  <frame image="data004.png"/>
+  <frame image="data007.png"/>
+  <frame image="data010.png"/>
+  <frame image="data013.png"/>
+  <frame image="data016.png"/>
+  <frame image="data019.png"/>
+  <frame image="data022.png"/>
+  <frame image="data025.png"/>
+  <frame image="data028.png"/>
+  <frame image="data031.png"/>
+  <frame image="data034.png"/>
+  <frame image="data037.png"/>
+  <frame image="data040.png"/>
+  <frame image="data043.png"/>
+  <frame image="data046.png"/>
+  <frame image="data049.png"/>
+  <frame image="data052.png"/>
+  <frame image="data055.png"/>
+  <frame image="data058.png"/>
+  <frame image="data061.png"/>
+  <frame image="data064.png"/>
+  <frame image="data067.png"/>
+  <frame image="data070.png"/>
+  <frame image="data073.png"/>
+  <frame image="data076.png"/>
+  <frame image="data079.png"/>
+  <frame image="data082.png"/>
+  <frame image="data085.png"/>
+  <frame image="data088.png"/>
+  <frame image="data091.png"/>
+  <frame image="data094.png"/>
+  <frame image="data097.png"/>
+  <frame image="data100.png"/>
+  <frame image="data103.png"/>
+  <frame image="data106.png"/>
+  <frame image="data109.png"/>
+  <frame image="data112.png"/>
+  <frame image="data115.png"/>
+  <frame image="data118.png"/>
+  <frame image="data121.png"/>
+  <frame image="data124.png"/>
+  <frame image="data127.png"/>
+  <frame image="data130.png"/>
+  <frame image="data133.png"/>
+</workset>

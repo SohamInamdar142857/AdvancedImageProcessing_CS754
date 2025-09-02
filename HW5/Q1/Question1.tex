@@ -1,0 +1,90 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{floatrow}
+\usepackage[a4paper,bindingoffset=0.2in,left=0.5in,right=0.5in,top=0.5in,bottom=1in, footskip=0.25in]{geometry}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% \newcommand{\x}{\boldsymbol{x}}
+% \newcommand{\s}{\boldsymbol{\hat{x}}}
+% \newcommand{\mx}{\mathcal{X}}
+% \newcommand{\h}{\boldsymbol{h}}
+% \newcommand{\A}{\boldsymbol{A}}
+% \newcommand{\as}{\boldsymbol{a}}
+% \newcommand{\ho}{\boldsymbol{h}_0}
+% \newcommand{\xx}{\boldsymbol{x}_{\mathcal{X}}}
+\newcommand{\bo}[1]{$\boldsymbol{#1}$}
+% \newcommand{\nn}[1]{\|#1\|_2}
+
+\title{CS754 : Assignment 5}
+\date{}
+\begin{document}
+\maketitle
+\section*{Question}
+Consider that you learned a dictionary $\boldsymbol{D}$ to sparsely represent a certain class $\mathcal{S}$ of images - say handwritten alphabet or digit images. How will you convert $\boldsymbol{D}$ to another dictionary which will sparsely represent the following classes of images? Note that you are not allowed to learn the dictionary all over again, as it is time-consuming. 
+\begin{enumerate}
+\item Class $\mathcal{S}_1$ which consists of images obtained by applying a known derivative filter to the images in $\mathcal{S}$. 
+\item Class $\mathcal{S}_2$ which consists of images obtained by rotating a subset of the images in class $\mathcal{S}$ by a known fixed angle $\alpha$, and the other subset by another known fixed angle $\beta$.
+\item Class $\mathcal{S}_3$ which consists of images obtained by applying an intensity transformation $I^i_{new}(x,y) = \alpha (I^i_{old}(x,y))^2 + \beta (I^i_{old}(x,y)) + \gamma$ to the images in $\mathcal{S}$, where $\alpha,\beta,\gamma$ are known.  
+\item Class $\mathcal{S}_4$ which consists of images obtained by applying a known blur kernel to the images in $\mathcal{S}$. 
+\item Class $\mathcal{S}_5$ which consists of images obtained by applying a blur kernel which is known to be a linear combination of blur kernels belonging to a known set $\mathcal{B}$, to the images in $\mathcal{S}$. 
+\item Class $\mathcal{S}_6$ which consists of 1D signals obtained by applying a Radon transform in a known angle $\theta$ to the images in $\mathcal{S}$. 
+\item Class $\mathcal{S}_7$ which consists of images obtained by translating a subset of the images in class $\mathcal{S}$ by a known fixed offset $(x_1,y_1)$, and the other subset by another known fixed offset $(x_2,y_2)$. Assume appropriate zero-padding and increase in the size of the image canvas owing to the translation.
+\end{enumerate}
+\section*{solution}
+As we know, we can express vectorised images as linear combination of columns of the dictionary matrix and the coefficients of the linear combination are
+called dictionary coefficients.
+\begin{align*}
+    \boldsymbol{y}=\boldsymbol{Ds} = \sum_{k=1}^{K} \boldsymbol{d_k}s_k
+\end{align*}
+where, K is number of columns in dictionary matrix, \bo{y} is vectorised form of an image \bo{f}, \bo{d_k} is $k^{th}$ column of the dictionary matrix and $s_k$ is $k^{th}$ coefficient. Thus, we can perform linear operation on the image and express it as sum of the dictionary columns with the operation performed.\\
+We can also see that if we reshape the columns of the dictionary matrix as 2D images, we can also express the above relation as follows:
+\begin{align*}
+    \boldsymbol{f}=\sum_{k=1}^{K}\boldsymbol{m_k}s_k
+\end{align*}
+
+where, \bo{f} is the 2D image and \bo{m_k} is the $k^{th}$ column vector reshaped as 2D matrix with appropriate dimensions.
+\begin{enumerate}
+    \item Let us consider an image $\boldsymbol{f} \in S$ and $\boldsymbol{f}=\sum_{k=1}^{K}\boldsymbol{m_k}s_k$.\\ Let I be the derivative filter. On applying derivative filter I (a linear operation) to the image f, we get\\
+    \begin{align*}
+        I * \boldsymbol{f}=I*(\sum_{k=1}^{K}\boldsymbol{m_k}s_k) = \sum_{k=1}^{K}(I*\boldsymbol{m_k})s_k
+    \end{align*}
+    Hence, new dictionary matrix will have columns as vectorised form of the 2D matrix I*\bo{m_k} for k=1 to K i.e. applying derivative filter to every columns of D.
+    \item Let us consider an image $\boldsymbol{f} \in S$ and $\boldsymbol{f}=\sum_{k=1}^{K}\boldsymbol{m_k}s_k$. Since, rotation is also a linear operation, we can say that if we rotate image \bo{f} with an angle $\alpha$, it is similar as taking linear combination of \bo{m_k} rotated by angle $\alpha$. Let $\boldsymbol{m_{k \alpha}}$ denotes the 2D matrix \bo{m_k} rotated by an angle $\alpha$ $\forall k \in \{1,2...K\}$ and $\boldsymbol{m_{k \beta}}$ denotes the matrix \bo{m_k} rotated by an angle $\beta$ $\forall k \in \{1,2...K\}$. Thus, we can create a new dictionary matrix D1 with columns as vectorised form of $\boldsymbol{m_{k \alpha}}$ $\forall k \in \{1,2...K\}$ and another matrix D2 with columns as vectorised form of $\boldsymbol{m_{k \beta}}$ $\forall k \in \{1,2...K\}$. Appropriate zero-padding will be used to increase the size. Our required matrix would be concatenation of both D1 and D2 i.e. $D3=[D1|D2]$. This matrix has 2K columns.
+    \item Let us consider an image $\boldsymbol{f} \in S$ and $\boldsymbol{f}=\sum_{k=1}^{K}\boldsymbol{m_k}s_k$ i.e. $f(x,y)=\sum_{k=1}^{K}m_k(x,y)s_k$. On applying the intensity transformation $I^i_{new}(x,y) = \alpha (I^i_{old}(x,y))^2 + \beta (I^i_{old}(x,y)) + \gamma$, we get:
+    \begin{align*}
+        f_{new}(x,y) &= \alpha (\sum_{k=1}^{K}m_k(x,y)s_k)^2 + \beta (\sum_{k=1}^{K}m_k(x,y)s_k) + \gamma\\
+        &=\alpha (\sum_{k=1}^{K}(m_k(x,y))^2s_k^2+{\sum\sum}_{k_1,k_2, k_1 \neq k_2}s_{k_1}s_{k_2}m_{k_1}(x,y)m_{k_2}(x,y)) + \beta (\sum_{k=1}^{K}m_k(x,y)s_k) + \gamma
+    \end{align*}
+    Let D1 be a dictionary matrix with columns as vectorised form of element wise product of $m_{k_1}$ and $m_{k_2}$ $\forall k_1,k_2 \in \{1,2...K\},k1 \geq k2$ to avoid duplicate pairs and let A denote a column vector of ones. Our new dictionary matrix would be concatenation of D1,D and A i.e. $D2=[D1|D|A]$ where D is our original dictionary matrix.
+    \item Let us consider an image $\boldsymbol{f} \in S$ and $\boldsymbol{f}=\sum_{k=1}^{K}\boldsymbol{m_k}s_k$.\\ Let B be the derivative filter. On applying blue filter B to the image f, we get\\
+    \begin{align*}
+        B * \boldsymbol{f}=B*(\sum_{k=1}^{K}\boldsymbol{m_k}s_k) = \sum_{k=1}^{K}(B*\boldsymbol{m_k})s_k
+    \end{align*}
+    Hence, new dictionary matrix will have columns as vectorised form of the 2D matrix B*\bo{m_k} for k=1 to K i.e. applying blur filter to every columns of D.
+    \item Let us consider an image $\boldsymbol{f} \in S$ and $\boldsymbol{f}=\sum_{k=1}^{K}\boldsymbol{m_k}s_k$.\\ Let $\sum_{i=1}^{|\mathcal{B}|} \lambda_i b_i$ with $b_i \in \mathcal{B}$ be the linear combination of the blur filters. On applying blue filter to the image f, we get:
+    \begin{align*}
+        \sum_{i=1}^{|\mathcal{B}|} \lambda_i b_i * \boldsymbol{f}&=\sum_{i=1}^{|\mathcal{B}|} \lambda_i b_i*(\sum_{k=1}^{K}\boldsymbol{m_k}s_k)\\
+         &= \sum_{k=1}^{K}((\sum_{i=1}^{|\mathcal{B}|} \lambda_i b_i)*\boldsymbol{m_k})s_k\\
+         &= \sum_{k=1}^{K}((\sum_{i=1}^{|\mathcal{B}|} \lambda_i (b_i*\boldsymbol{m_k})))s_k
+    \end{align*}
+    Hence, new dictionary matrix will have columns as vectorised form of the 2D matrix $\sum_{i=1}^{|\mathcal{B}|} \lambda_i (b_i*\boldsymbol{m_k})$ for k=1 to K i.e. taking linear combination of convolution of \bo{m_k} and each blue filter $\in \mathcal{B}$ for k=1 to K.
+    \item  Let us consider an image $\boldsymbol{f} \in S$ and $\boldsymbol{f}=\sum_{k=1}^{K}\boldsymbol{m_k}s_k$. Let $R_\theta$ denotes the operation of radon transform. On applying radon transform to the image f, we get:
+    \begin{align*}
+        R_\theta (\boldsymbol{f}) &=R_\theta (\sum_{k=1}^{K}\boldsymbol{m_k}s_k)\\
+        &= \sum_{k=1}^{K}R_\theta(\boldsymbol{m_k})s_k
+    \end{align*}
+    Hence, $R_\theta (\boldsymbol{f})$ which $\in \mathcal{S}_6$ is a linear combination of 1D signals $R_\theta (\boldsymbol{m_k})$. Thus, our new dictionary matrix will have columns as $R_\theta (\boldsymbol{m_k})$ for k=1 to K.
+    \item Let us consider an image $\boldsymbol{f} \in S$ and $\boldsymbol{f}=\sum_{k=1}^{K}\boldsymbol{m_k}s_k$. Since, translation is a linear operation, we can say that if we translate image \bo{f} with an offset of (x1,y1), it is similar as taking linear combination of \bo{m_k} translated with an offset of (x1,y1). Let $\boldsymbol{m_{k (x1,y1)}}$ denotes the 2D matrix \bo{m_k} translated with an offset of (x1,y1) $\forall k \in \{1,2...K\}$ and $\boldsymbol{m_{k (x2,y2)}}$ denotes the matrix \bo{m_k} translated with an offset of (x2,y2) $\forall k \in \{1,2...K\}$. Thus, we can create a new dictionary matrix D1 with columns as vectorised form of $\boldsymbol{m_{k (x1,y1)}}$ $\forall k \in \{1,2...K\}$ and another matrix D2 with columns as vectorised form of $\boldsymbol{m_{k (x2,y2)}}$ $\forall k \in \{1,2...K\}$. Appropriate zero-padding will be used to increase the size. Our required matrix would be concatenation of both D1 and D2 i.e. $D3=[D1|D2]$. This matrix has 2K columns.
+     
+\end{enumerate}
+
+
+
+
+
+
+
+\end{document}

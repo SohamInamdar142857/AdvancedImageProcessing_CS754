@@ -1,0 +1,7 @@
+CS 754 Project:
+1. Plug and Play: https://arxiv.org/abs/1511.02500
+2. Sparsity-based sinogram: https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=5946467
+	https://www.hindawi.com/journals/ijbi/2013/609274/
+3. Prior image constrained compressed sensing (PICCS): A method to accurately reconstruct dynamic CT images from highly undersampled projection data sets
+4. ded-Photorealistic vs Actual: https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=1381784
+5. sLLE: Spherical Locally Linear Embedding with Applications to Tomography https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=5995563

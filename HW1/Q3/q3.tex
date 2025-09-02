@@ -1,0 +1,73 @@
+\title{CS 754: Assignment 1: Question 3}
+\documentclass[11pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{ulem}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+
+\usepackage[margin=0.5in]{geometry}
+\begin{document}
+\maketitle
+
+
+
+\section*{Problem Statement}
+A curious student tries to implement the algorithm implied by the previous question (i.e. question 2). But enumerating all $n^{|S|}$ subsets is too expensive, so the student stops at a total of $10^5$ subsets. Let $\hat{\delta}_S$ be the RIC thus estimated. Then which of the following statements is true? Justify your answer (no credit without justification): (1) $\hat{\delta}_S \leq \delta_S$; (2) $\hat{\delta}_S \geq \delta_S$; (3) $\hat{\delta}_S = \delta_S$; (4) $\hat{\delta}_S < \delta_S$; (5) $\hat{\delta}_S > \delta_S$. \textsf{[15 points]}
+
+\section*{Solution}
+From the \textbf{previous question}, we have the following equation which can be used to estimate $\delta_S$:
+\begin{equation} \label{eq:1}
+    \delta_S = \textrm{max}(1-\lambda_{min},\lambda_{max}-1)
+\end{equation}
+Therefore, we can conclude the following:
+\begin{equation} \label{eq:2}
+\delta_S \geq \lambda_{max}-1 
+\textrm{ and }
+\delta_S \geq 1-\lambda_{min} 
+\end{equation}
+where $ \lambda_{max}$ and $\lambda_{min}$ are the \textbf{maximum and minimum} eigenvalues of $A_{\Gamma}^T A_{\Gamma}$ respectively.
+Here, $\lambda_{max}$ and $\lambda_{min}$ are computed in the following manner:
+\[
+\lambda_{max}=\max_{\theta_{\Gamma} \in {\mathbb{R}}^{S}, |\Gamma|<S} \frac{\|A_{\Gamma}\theta_{\Gamma}\|^2}{\| \theta_{\Gamma}\|^2}
+\]
+
+\[
+\lambda_{min}=\min_{\theta_{\Gamma} \in {\mathbb{R}}^{S}, |\Gamma|<S} \frac{\|A_{\Gamma}\theta_{\Gamma}\|^2}{\| \theta_{\Gamma}\|^2}
+\]
+Let the maximum and minimum eigenvalues of $A_{\Gamma}^T A_{\Gamma}$ calculated after $10^5$ subsets be $\hat{\lambda}_{max}$ and $\hat{\lambda}_{min}$ respectively. So, we have:
+\begin{equation}    
+    \hat{\lambda}_{max} \leq \lambda_{max}
+\textrm{ and }
+    \hat{\lambda}_{min} \geq \lambda_{min}
+\end{equation}
+\begin{equation}    \label{eq:3}
+    \hat{\lambda}_{max}-1 \leq \lambda_{max}-1
+\textrm{ and }
+    1-\hat{\lambda}_{min} \leq 1-\lambda_{min}
+\end{equation}
+Using equation \ref{eq:1}, we get:
+\begin{equation}    \label{eq:4}
+      \hat{\delta}_S = \hat{\lambda}_{max}-1
+      \textrm{ or }
+        \hat{\delta}_S = 1-\hat{\lambda}_{min} 
+\end{equation}
+depending on the values of $\hat{\lambda}_{max}-1$ and $1-\hat{\lambda}_{min} $.
+Now, using equations \ref{eq:2} and \ref{eq:3}, we obtain for each of the above cases:
+\begin{equation}
+     \hat{\delta}_S \leq \lambda_{max}-1 \leq \delta_S
+      \textrm{ or }
+    \hat{\delta}_S \leq 1-\lambda_{min} \leq \delta_S 
+\end{equation}
+\begin{equation*}
+    \boxed{\hat{\delta}_S \leq \delta_S}
+\end{equation*}
+\textbf{Equality} occurs when the \textbf{actual maximum or minimum eigenvalues} have been computed using $10^5$ subsets which means $\hat{\lambda}_{max} = \lambda_{max}$ or $\hat{\lambda}_{min} = \lambda_{min}$. 
+Therefore, option (1) is correct.
+\end{document}
+
+

@@ -1,0 +1,55 @@
+\title{CS 754: Assignment 1: Question 4}
+\documentclass[11pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{ulem}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+
+\usepackage[margin=0.5in]{geometry}
+\begin{document}
+\maketitle
+
+
+
+\section*{Problem Statement}
+Let $\boldsymbol{\theta^{\star}}$ be the result of the following minimization problem (BP): $\textrm{min} \|\boldsymbol{\theta}\|_1$ such that $\|\boldsymbol{y}-\boldsymbol{\Phi \Psi \theta}\|_2 \leq \varepsilon$, where $\boldsymbol{y}$ is an $m$-element measurement vector, $\boldsymbol{\Phi}$ is a $m \times n$ measurement matrix ($m < n$), $\boldsymbol{\Psi}$ is a $n \times n$ orthonormal basis in which $n$-element signal $\boldsymbol{x}$ has a sparse representation of the form $\boldsymbol{x} = \boldsymbol{\Psi \theta}$. Notice that $\boldsymbol{y} = \boldsymbol{\Phi x} + \boldsymbol{\eta}$ and $\varepsilon$ is an upper bound on the magnitude of the noise vector $\boldsymbol{\eta}$.
+\\
+Theorem 5 we studied in class states the following: If $|S| < 0.5(1+1/\mu(\boldsymbol{\Phi \Psi}))$, then we have $\|\boldsymbol{\theta} - \boldsymbol{\theta^{\star}}\|_2 \leq C_1 \|\boldsymbol{\theta}-\boldsymbol{\theta_S}\|_1 + C_2 \varepsilon$ where $C_1$ and $C_2$ are increasing functions of $\mu(\boldsymbol{\Phi \Psi})$ and where $\forall i \in \mathcal{S}, \boldsymbol{\theta_S}_i = \theta_i; \forall i \notin \mathcal{S}, \boldsymbol{\theta_S}_i = 0$. Here $S$ is a set containing the indices of the $s$ largest magnitude elements of $\boldsymbol{\theta}$. 
+\\
+A curious student asks the following questions: `(1) It appears that the upper bound on $\|\boldsymbol{\theta} - \boldsymbol{\theta^{\star}}\|_2$ is reduced as $|S|$ increases, which goes against the very premise of compressed sensing. How do we address this apparent discrepancy? (2) It also appears that the error bound is independent of $m$. How do you address this? (3) Now consider that I gave you another theorem (called Theorem 5A), which is the same as Theorem 5 except that it requires that $|S| < 0.3333(1+1/\mu(\boldsymbol{\Phi \Psi}))$. Out of Theorem 5 and Theorem 5A, which is the more useful theorem? Why? (4) It appears that if I set $\varepsilon = 0$ in BP, I can always reduce the upper bound on the error even if the noise vector $\boldsymbol{\eta}$ has non-zero magnitude. Am I missing something? If so, what am I missing?'
+\\
+Your job is to answer all four of the student's questions. \textsf{[5+5+5+5=20 points]}
+
+\section*{Solution}
+\begin{enumerate}
+    \item If we increase $|S|$, there is a possibility that it may \textbf{not} satisfy the condition given by $|S| < 0.5(1+1/\mu(\boldsymbol{\Phi \Psi}))$. In this case, the error bound would not be valid. \\
+    Now, if we increase $|S|$ taking care that it does not exceed $0.5(1+1/\mu(\boldsymbol{\Phi \Psi}))$, say we increase the value of $|S|$ by $k$, the decrease in $\|\boldsymbol{\theta}-\boldsymbol{\theta_S}\|_1$ will be the sum of the absolute values of the $k$ next largest elements of $\theta$. However, $C_1$ which is an increasing function of $|S|$ would compensate for the above decrease. Hence, the overall value of the upper bound of the error would increase as $|S|$ increases. 
+    \item Although it appears that the upper bound on the error is independent of $m$, the number of measurements we have the following inequality:
+    \[
+    \mu(\boldsymbol{\Phi \Psi}) \geq \frac{1}{\sqrt{m}}
+    \]
+    This is a popular result called the \textbf{Welch bounds} and more about it can be found \href{https://en.wikipedia.org/wiki/Welch_bounds}{here}. Hence, we have:
+    \[
+    m \geq \frac{1}{\mu(\boldsymbol{\Phi \Psi})^2}
+    \]
+    This shows that we need the \textbf{number of measurements to be greater} than a fixed value, since $\mu(\boldsymbol{\Phi \Psi})$ depends on the \textbf{basis matrix} and the measurement matrix.
+    Solving further, we obtain:
+    \[
+    |S| < 0.5(1+\frac{1}{\mu(\boldsymbol{\Phi \Psi})}) \leq 0.5(1+\sqrt{m})
+    \]
+    which ultimately gives us:
+    \[
+    m > (2|S|-1)^2
+    \]
+    Thus, we need $m$ to be above a certain value for the \textbf{upper bound on the error} to be valid in the first place.
+    \item Theorem 5  requires $|S| < 0.5(1+1/\mu(\boldsymbol{\Phi \Psi}))$ and Theorem 5A requires $|S| < 0.3333(1+1/\mu(\boldsymbol{\Phi \Psi}))$ to produce a solution $\theta^*$, such that the norm of the difference between the actual $\theta$ and our solution $\theta^*$, $(\|\boldsymbol{\theta} - \boldsymbol{\theta^{\star}}\|_2)$ is bounded as given in the question. Now, Theorem 5A enforces a \textbf{tighter bound} on $|S|$ to provide an accurate reconstruction which means that Theorem 5 guarantees an accurate reconstruction for a wider range of $|S|$. Hence, \textbf{Theorem 5} is \textbf{more useful}.
+    \item Note that in the original problem, we have $\|\boldsymbol{y}-\boldsymbol{\Phi \Psi \theta}\|_2 \leq \varepsilon$. If we enforce $\varepsilon = 0$, we will have $\|\boldsymbol{y}-\boldsymbol{\Phi \Psi \theta}\|_2 \leq 0$ which implies $\boldsymbol{y}=\boldsymbol{\Phi \Psi \theta}$ whereas in reality $\boldsymbol{y} = \boldsymbol{\Phi \Psi \theta} + \boldsymbol{\eta}$. So, although it \textbf{appears} that we are reducing the upper bound on the error, we will end up obtaining a different solution to the problem which will give us a \textbf{noisy reconstruction} of the signal/image.
+\end{enumerate}
+\end{document}
+
+

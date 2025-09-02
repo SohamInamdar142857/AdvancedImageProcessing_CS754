@@ -1,0 +1,61 @@
+ \title{CS 754: Assignment 3: Question 4}
+\documentclass[11pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage{ulem}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+
+\usepackage[margin=0.5in]{geometry}
+\begin{document}
+\maketitle
+
+
+
+\section*{Problem Statement}
+Let $g(\rho,\theta)$ be the Radon transform of image $f$ at angle $\theta$. Let $z(\rho)$ be any function of bin index $\rho$. Then prove that $\int g(\rho,\theta) z(\rho) d\rho = \int \int f(x,y) z(x \cos \theta + y \sin \theta) dx dy$. Argue that the Fourier slice theorem is a special case of this result. \textsf{[7+3=10 points]}
+
+\section*{Solution}
+The \textbf{Radon Transform} is defined as follows:
+\begin{equation}
+    R_{\theta}(f) = g(\rho, \theta) = \int_{-\infty}^{\infty}\int_{-\infty}^{\infty}f(x,y) \delta(x\cos\theta + y\sin\theta - \rho) dx dy
+\end{equation}
+We have:
+\begin{equation}
+    \int_{-\infty}^{\infty} g(\rho, \theta) z(\rho) d\rho = \int_{-\infty}^{\infty} \int_{-\infty}^{\infty}\int_{-\infty}^{\infty}f(x,y) \delta(x\cos\theta + y\sin\theta - \rho) z(\rho) dx dy d\rho
+\end{equation}
+In the above integral, since the only terms dependent on $\rho$ are $z(\rho)$ and the delta function, $\delta(x\cos\theta + y\sin\theta - \rho)$, we can write:
+\begin{equation} \label{eq: 3}
+    \int_{-\infty}^{\infty} g(\rho, \theta) z(\rho) d\rho = \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} f(x,y) \Bigg( \int_{-\infty}^{\infty} \delta(x\cos\theta + y\sin\theta - \rho) z(\rho) d\rho \Bigg ) dx dy
+\end{equation}
+Now, we use the \textbf{sifting property} of the delta function, which gives us:
+\begin{equation}
+    \int_{-\infty}^{\infty} \delta(x\cos\theta + y\sin\theta - \rho) z(\rho) d\rho = z(x\cos\theta + y\sin\theta)
+\end{equation}
+Substituting this in equation \ref{eq: 3}, we obtain:
+\begin{equation} \label{eq:5}
+    \int_{-\infty}^{\infty} g(\rho, \theta) z(\rho) d\rho = \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} f(x,y) z(x\cos\theta + y\sin\theta) dx dy
+\end{equation}
+Hence, proved. 
+
+\noindent
+Now, in case of the \textbf{1-D Fourier Transform}:
+\begin{equation}
+    G(\mu, \theta) = \int_{-\infty}^{\infty} g(\rho, \theta) e^{-j2\pi\mu\rho } d\rho 
+\end{equation}
+ Basically, we are substituting $z(\rho) = e^{-j2\pi\mu\rho }$ in equation \ref{eq:5} which gives us:
+ \begin{equation}
+     G(\mu, \theta) = \int_{-\infty}^{\infty} g(\rho, \theta) e^{-j2\pi\mu\rho } d\rho = \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} f(x,y) e^{-j 2\pi(x\cos\theta + y\sin\theta)} dx dy
+ \end{equation}
+ The double integral in the above equation is basically the \textbf{2-D Fourier Transform} of $f(x,y)$ at the frequency $(\mu\cos\theta, \mu\sin\theta)$. Therefore,
+ \begin{equation}
+     G(\mu, \theta) = F(\mu\cos\theta, \mu\sin\theta)
+ \end{equation}
+ where $F$ is the 2-D Fourier Transform. Hence, we can see that the \textbf{Fourier Slice Theorem} is a special case of the result in the question.
+ \end{document}
+
+
